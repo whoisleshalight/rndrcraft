@@ -1,18 +1,18 @@
 <div data-fls-minicart class="mini-cart">
-	<button type="button" class="button  btn-s cart-btn">
-		<svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+	<button type="button" data-fls-buttons data-mini-cart-toggle class="button btn-s cart-btn" aria-label="Your cart" aria-expanded="false" aria-controls="mini-cart-menu-1">
+		<svg aria-hidden="true" width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
 			<path d="M8 11H24L27 28H5L8 11Z" stroke-width="1.8" stroke-linejoin="round" stroke="black" />
 			<path
 				d="M12 13V8C12 6.93913 12.4214 5.92172 13.1716 5.17157C13.9217 4.42143 14.9391 4 16 4C17.0609 4 18.0783 4.42143 18.8284 5.17157C19.5786 5.92172 20 6.93913 20 8V13"
 				stroke-width="1.8" stroke-linecap="round" stroke="black" />
 		</svg>
-		<span>2</span>
+		<span>6</span>
 	</button>
-	<div class="menu-cart__menu menu-mini-cart">
+	<div data-mini-cart-menu class="menu-mini-cart" id="mini-cart-menu-1" role="region" aria-label="Your cart" inert>
 		<div class="menu-mini-cart__header">
 			<span>Your cart</span>
-			<button type="button" class="menu-mini-cart__btn--close">
-				<svg width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<button type="button" data-mini-cart-close class="menu-mini-cart__close" aria-label="Close cart">
+				<svg aria-hidden="true" width="35" height="35" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg">
 					<path
 						d="M19.2158 17.5L27.1231 25.4073C27.4078 25.692 27.4078 26.1537 27.1231 26.4385L26.4385 27.1231C26.1537 27.4078 25.692 27.4078 25.4073 27.1231L17.5 19.2158L9.59271 27.1231C9.30795 27.4078 8.84627 27.4078 8.56151 27.1231L7.87693 26.4385C7.59218 26.1537 7.59218 25.692 7.87693 25.4073L15.7842 17.5L7.87693 9.59271C7.59218 9.30795 7.59218 8.84627 7.87693 8.56151L8.56151 7.87694C8.84627 7.59218 9.30795 7.59218 9.59271 7.87694L17.5 15.7842L25.4073 7.87694C25.692 7.59218 26.1537 7.59218 26.4385 7.87694L27.1231 8.56151C27.4078 8.84627 27.4078 9.30795 27.1231 9.59271L19.2158 17.5Z"
 						fill="black" />
@@ -22,15 +22,15 @@
 		<div class="menu-mini-cart__body">
 			<div class="menu-mini-cart__box">
 				<div class="menu-mini-cart__item item-menu-mini-cart">
-					<a href="#" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="Image"></a>
+					<a href="product-single.html" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80"></a>
 					<div class="item-menu-mini-cart__body">
-						<a href="#">iPhone 15 Device Mockup</a>
+						<a href="product-single.html">iPhone 15 Device Mockup</a>
 						<span>Standard license</span>
 					</div>
 					<div class="item-menu-mini-cart__right">
 						<span>$12.00</span>
-						<button type="button" class="class">
-							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+							<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path
 									d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z"
 									fill="black" />
@@ -43,15 +43,15 @@
 					</div>
 				</div>
 				<div class="menu-mini-cart__item item-menu-mini-cart">
-					<a href="#" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="Image"></a>
+					<a href="product-single.html" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80"></a>
 					<div class="item-menu-mini-cart__body">
-						<a href="#">iPhone 15 Device Mockup</a>
+						<a href="product-single.html">iPhone 15 Device Mockup</a>
 						<span>Standard license</span>
 					</div>
 					<div class="item-menu-mini-cart__right">
 						<span>$12.00</span>
-						<button type="button" class="class">
-							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+							<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path
 									d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z"
 									fill="black" />
@@ -64,15 +64,15 @@
 					</div>
 				</div>
 				<div class="menu-mini-cart__item item-menu-mini-cart">
-					<a href="#" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="Image"></a>
+					<a href="product-single.html" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80"></a>
 					<div class="item-menu-mini-cart__body">
-						<a href="#">iPhone 15 Device Mockup</a>
+						<a href="product-single.html">iPhone 15 Device Mockup</a>
 						<span>Standard license</span>
 					</div>
 					<div class="item-menu-mini-cart__right">
 						<span>$12.00</span>
-						<button type="button" class="class">
-							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+							<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path
 									d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z"
 									fill="black" />
@@ -85,15 +85,15 @@
 					</div>
 				</div>
 				<div class="menu-mini-cart__item item-menu-mini-cart">
-					<a href="#" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="Image"></a>
+					<a href="product-single.html" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80"></a>
 					<div class="item-menu-mini-cart__body">
-						<a href="#">iPhone 15 Device Mockup</a>
+						<a href="product-single.html">iPhone 15 Device Mockup</a>
 						<span>Standard license</span>
 					</div>
 					<div class="item-menu-mini-cart__right">
 						<span>$12.00</span>
-						<button type="button" class="class">
-							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+							<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path
 									d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z"
 									fill="black" />
@@ -106,15 +106,15 @@
 					</div>
 				</div>
 				<div class="menu-mini-cart__item item-menu-mini-cart">
-					<a href="#" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="Image"></a>
+					<a href="product-single.html" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80"></a>
 					<div class="item-menu-mini-cart__body">
-						<a href="#">iPhone 15 Device Mockup</a>
+						<a href="product-single.html">iPhone 15 Device Mockup</a>
 						<span>Standard license</span>
 					</div>
 					<div class="item-menu-mini-cart__right">
 						<span>$12.00</span>
-						<button type="button" class="class">
-							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+							<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path
 									d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z"
 									fill="black" />
@@ -127,15 +127,15 @@
 					</div>
 				</div>
 				<div class="menu-mini-cart__item item-menu-mini-cart">
-					<a href="#" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="Image"></a>
+					<a href="product-single.html" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80"></a>
 					<div class="item-menu-mini-cart__body">
-						<a href="#">iPhone 15 Device Mockup</a>
+						<a href="product-single.html">iPhone 15 Device Mockup</a>
 						<span>Standard license</span>
 					</div>
 					<div class="item-menu-mini-cart__right">
 						<span>$12.00</span>
-						<button type="button" class="class">
-							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<button type="button" class="item-menu-mini-cart__remove" aria-label="Remove iPhone 15 Device Mockup from cart">
+							<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 								<path
 									d="M14.652 4.375C16.3404 4.375 17.3045 6.30252 16.2917 7.65332C15.8593 8.22984 15.6256 8.93171 15.6256 9.65234V15C15.6256 17.1861 13.8528 18.958 11.6667 18.958H8.33365C6.1476 18.9579 4.37564 17.1861 4.37564 15V9.65234C4.37564 8.93168 4.14105 8.22985 3.70865 7.65332C2.69607 6.30259 3.66008 4.37516 5.3483 4.375H14.652ZM8.33365 8.54199C7.98847 8.54199 7.70865 8.82181 7.70865 9.16699V14.167C7.70882 14.512 7.98858 14.792 8.33365 14.792C8.67864 14.7919 8.95847 14.512 8.95865 14.167V9.16699C8.95865 8.82187 8.67875 8.54208 8.33365 8.54199ZM11.6667 8.54199C11.3216 8.54208 11.0417 8.82187 11.0417 9.16699V14.167C11.0418 14.512 11.3217 14.7919 11.6667 14.792C12.0117 14.792 12.2915 14.512 12.2917 14.167V9.16699C12.2917 8.82181 12.0118 8.54199 11.6667 8.54199Z"
 									fill="black" />
@@ -154,14 +154,14 @@
 			<ul>
 				<li>
 					<span>Subtotal</span>
-					<span>$30.00</span>
+					<span>$72.00</span>
 				</li>
 				<li>
 					<span>Taxes</span>
 					<span>Calculated at checkout</span>
 				</li>
 			</ul>
-			<button data-fls-accountbutton type="button" class="accountButton">VIEW CART</button>
+			<a data-fls-accountbutton class="accountButton menu-mini-cart__viewCart" href="cartsingle.html">VIEW CART</a>
 		</div>
 	</div>
 </div>
