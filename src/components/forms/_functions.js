@@ -3,58 +3,99 @@ import { FLS } from "@js/common/functions.js"
 
 // Валідація форм
 export let formValidate = {
-	getErrors(form) {
-		FLS(`_FLS_FORM_VALIDATE`);
-		let error = 0;
-		let formRequiredItems = form.querySelectorAll('[required]');
-		if (formRequiredItems.length) {
-			formRequiredItems.forEach(formRequiredItem => {
-				if ((formRequiredItem.offsetParent !== null || formRequiredItem.tagName === "SELECT") && !formRequiredItem.disabled) {
-					error += this.validateInput(formRequiredItem);
-				}
-			});
-		}
-		return error;
+	getFields(form) {
+		return Array.from(form.querySelectorAll('input, textarea, select')).filter((field) => {
+			if (field.matches(':disabled') || field.type === 'hidden' || field.parentElement.closest('[inert], [hidden]')) {
+				return false;
+			}
+
+			if (field.tagName === 'SELECT') {
+				return field.parentElement.offsetParent !== null;
+			}
+
+			return field.offsetParent !== null;
+		});
 	},
-	validateInput(formRequiredItem) {
-		let error = 0;
-		const matchingFieldName = formRequiredItem.dataset.flsFormMatch;
+	getErrors(form) {
+		FLS('_FLS_FORM_VALIDATE');
+		return this.getFields(form).reduce((errorCount, field) => errorCount + this.validateInput(field), 0);
+	},
+	getErrorMessage(field) {
+		const defaultMessage = field.type === 'email' ? 'Enter a valid email address.' : 'This field is required.';
+		const requiredMessage = field.dataset.flsFormErrtext || defaultMessage;
+		const value = field.inputmask ? field.inputmask.unmaskedvalue() : field.value;
 
-		if (matchingFieldName && formRequiredItem.value.trim()) {
-			const matchingField = formRequiredItem.form?.elements.namedItem(matchingFieldName);
-
-			if (!matchingField || formRequiredItem.value !== matchingField.value) {
-				this.addError(formRequiredItem, formRequiredItem.dataset.flsFormMatchErrtext);
-				this.removeSuccess(formRequiredItem);
-				return 1;
-			}
+		if (field.matches(':disabled')) {
+			return '';
 		}
 
-		if (formRequiredItem.type === "email") {
-			formRequiredItem.value = formRequiredItem.value.trim();
-			if (this.emailTest(formRequiredItem)) {
-				this.addError(formRequiredItem);
-				this.removeSuccess(formRequiredItem);
-				error++;
-			} else {
-				this.removeError(formRequiredItem);
-				this.addSuccess(formRequiredItem);
-			}
-		} else if (formRequiredItem.type === "checkbox" && !formRequiredItem.checked) {
-			this.addError(formRequiredItem);
-			this.removeSuccess(formRequiredItem);
-			error++;
-		} else {
-			if (!formRequiredItem.value.trim()) {
-				this.addError(formRequiredItem);
-				this.removeSuccess(formRequiredItem);
-				error++;
-			} else {
-				this.removeError(formRequiredItem);
-				this.addSuccess(formRequiredItem);
-			}
+		if (field.type === 'checkbox') {
+			return field.required && !field.checked ? requiredMessage : '';
 		}
-		return error;
+
+		if (field.type === 'radio') {
+			const group = Array.from(field.form.querySelectorAll('input[type="radio"]'));
+			const isChecked = group.some((radio) => radio.name === field.name && radio.checked);
+			return field.required && !isChecked ? requiredMessage : '';
+		}
+
+		if (!value.trim()) {
+			return field.required ? requiredMessage : '';
+		}
+
+		if (field.type === 'email' && this.emailTest(field)) {
+			return field.dataset.flsFormErrtext || 'Enter a valid email address.';
+		}
+
+		if (field.inputmask && !field.inputmask.isComplete()) {
+			return 'Complete this field.';
+		}
+
+		if (field.minLength > 0 && value.length < field.minLength) {
+			return field.dataset.flsFormLengthErrtext || `Use at least ${field.minLength} characters.`;
+		}
+
+		if (field.validity.patternMismatch || field.validity.typeMismatch || field.validity.badInput) {
+			return field.dataset.flsFormErrtext || 'Enter a valid value.';
+		}
+
+		const matchingName = field.dataset.flsFormMatch || field.dataset.accountMatch;
+		const matchingField = matchingName ? field.form.elements.namedItem(matchingName) : null;
+
+		if (matchingName && (!matchingField || value !== matchingField.value)) {
+			return field.dataset.flsFormMatchErrtext || 'Passwords do not match.';
+		}
+
+		return '';
+	},
+	validateInput(field) {
+		if (field.type === 'email') {
+			field.value = field.value.trim();
+		}
+
+		const errorMessage = this.getErrorMessage(field);
+
+		if (errorMessage) {
+			this.addError(field, errorMessage);
+			this.removeSuccess(field);
+			return 1;
+		}
+
+		this.removeError(field);
+		this.addSuccess(field);
+		return 0;
+	},
+	focusFirstError(form) {
+		const field = this.getFields(form).find((input) => input.getAttribute('aria-invalid') === 'true');
+
+		if (!field) {
+			return;
+		}
+
+		const focusTarget = field.tagName === 'SELECT' && field.hidden
+			? field.parentElement.querySelector('.select__input, .select__title')
+			: field;
+		focusTarget?.focus();
 	},
 	addError(formRequiredItem, errorMessage = formRequiredItem.dataset.flsFormErrtext) {
 		formRequiredItem.classList.add('--form-error');
@@ -68,6 +109,8 @@ export let formValidate = {
 			if (!inputError) {
 				inputError = document.createElement('div');
 				inputError.setAttribute('data-fls-form-error', '');
+				inputError.className = 'form__error';
+				inputError.setAttribute('role', 'alert');
 				formRequiredItem.parentElement.append(inputError);
 			}
 			inputError.textContent = errorMessage;
@@ -146,6 +189,6 @@ export let formValidate = {
 		})
 	},
 	emailTest(formRequiredItem) {
-		return !formRequiredItem.validity.valid;
+		return !formRequiredItem.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formRequiredItem.value);
 	}
 }

@@ -19,30 +19,72 @@
 			</div>
 			<div class="pfilter__content">
 				<div class="options pfilter-radio">
-					<div class="options__item">
-						<input id="s_1" class="options__input" checked type="radio" value="1" name="option">
-						<label for="s_1" class="options__label"><span class="options__text">Relevance</span></label>
-					</div>
-					<div class="options__item">
-						<input id="s_2" class="options__input" type="radio" value="1" name="option">
-						<label for="s_2" class="options__label"><span class="options__text">Best selling</span></label>
-					</div>
-					<div class="options__item">
-						<input id="s_3" class="options__input" type="radio" value="1" name="option">
-						<label for="s_3" class="options__label"><span class="options__text">Newest</span></label>
-					</div>
-					<div class="options__item">
-						<input id="s_4" class="options__input" type="radio" value="1" name="option">
-						<label for="s_4" class="options__label"><span class="options__text">Popular</span></label>
-					</div>
-					<div class="options__item">
-						<input id="s_5" class="options__input" type="radio" value="1" name="option">
-						<label for="s_5" class="options__label"><span class="options__text">Price: low to high</span></label>
-					</div>
-					<div class="options__item">
-						<input id="o_6" class="options__input" type="radio" value="1" name="option">
-						<label for="o_6" class="options__label"><span class="options__text">Price: high to low</span></label>
-					</div>
+					<include src="@components/forms/radio/radio.html"
+						locals='{
+							"radio": {
+								"id": "s_1",
+								"name": "option",
+								"value": "1",
+								"label": "Relevance",
+								"checked": true
+							}
+						}'>
+					</include>
+					<include src="@components/forms/radio/radio.html"
+						locals='{
+							"radio": {
+								"id": "s_2",
+								"name": "option",
+								"value": "1",
+								"label": "Best selling",
+								"checked": false
+							}
+						}'>
+					</include>
+					<include src="@components/forms/radio/radio.html"
+						locals='{
+							"radio": {
+								"id": "s_3",
+								"name": "option",
+								"value": "1",
+								"label": "Newest",
+								"checked": false
+							}
+						}'>
+					</include>
+					<include src="@components/forms/radio/radio.html"
+						locals='{
+							"radio": {
+								"id": "s_4",
+								"name": "option",
+								"value": "1",
+								"label": "Popular",
+								"checked": false
+							}
+						}'>
+					</include>
+					<include src="@components/forms/radio/radio.html"
+						locals='{
+							"radio": {
+								"id": "s_5",
+								"name": "option",
+								"value": "1",
+								"label": "Price: low to high",
+								"checked": false
+							}
+						}'>
+					</include>
+					<include src="@components/forms/radio/radio.html"
+						locals='{
+							"radio": {
+								"id": "o_6",
+								"name": "option",
+								"value": "1",
+								"label": "Price: high to low",
+								"checked": false
+							}
+						}'>
+					</include>
 				</div>
 			</div>
 			<!-- <div class="pfilter__footer footer-pfilter">

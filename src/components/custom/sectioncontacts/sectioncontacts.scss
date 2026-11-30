@@ -17,8 +17,6 @@
 	&__form {}
 }
 
-
-
 .content-contacts {
 
 	&__box {
@@ -79,6 +77,7 @@
 }
 
 .form-contacts {
+	--form-textarea-height: 190px;
 	flex: 0 0 50%;
 	padding: 56px;
 	background-color: #EFECE8;
@@ -86,12 +85,6 @@
 	display: flex;
 	flex-direction: column;
 	gap: 36px;
-
-	label {
-		font-size: 16px;
-		font-weight: 500;
-		margin-bottom: 16px;
-	}
 
 	&__title {
 		font-size: 64px;
@@ -105,46 +98,6 @@
 
 		.item-form-contacts {
 			flex: 0 0 calc(50% - 12px);
-		}
-	}
-
-
-
-	&__item {
-		position: relative;
-
-		[data-fls-form-error] {
-			position: absolute;
-			bottom: -24px;
-			left: 24px;
-			line-height: 120%;
-			font-size: 14px;
-			font-weight: 500;
-			color: #920000;
-		}
-
-		textarea,
-		input {
-			border: 1px solid #8A8A89;
-			border-radius: 24px;
-			background-color: #FBFBFA;
-			font-weight: 500;
-		}
-
-		textarea {
-			height: 190px;
-			padding: 24px;
-		}
-
-		input {
-			height: 58px;
-			padding-left: 24px;
-			padding-right: 24px;
-			transition: all 0.3s;
-
-			&.--form-error {
-				border: 1px solid #920000;
-			}
 		}
 	}
 
@@ -226,16 +179,8 @@
 		min-width: 0;
 	}
 
-	.form-contacts label {
-		line-height: 120%;
-	}
-
-	.form-contacts .select__value {
-		height: 56px;
-	}
-
-	.form-contacts__item textarea {
-		height: 188px;
+	.form-contacts {
+		--form-textarea-height: 188px;
 	}
 
 	.form-contacts__text {
@@ -288,10 +233,6 @@
 
 	.form-contacts__title {
 		font-size: 48px;
-	}
-
-	.form-contacts label {
-		margin-bottom: 12px;
 	}
 
 	// .form-contacts__text {
@@ -385,13 +326,6 @@
 		margin-top: 32px;
 	}
 
-	.form-contacts__item [data-fls-form-error] {
-		bottom: -20px;
-		left: 24px;
-		font-size: 12px;
-
-	}
-
 	.content-contacts__box {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 32px;
@@ -446,20 +380,8 @@
 		flex-basis: calc(50% - 10px);
 	}
 
-	.form-contacts__item input {
-		height: 56px;
-	}
-
-	.form-contacts .select__title {
-		padding-inline: 20px;
-	}
-
-	.form-contacts .select__value {
-		height: 54px;
-	}
-
-	.form-contacts__item textarea {
-		height: 180px;
+	.form-contacts {
+		--form-textarea-height: 180px;
 	}
 
 	.form-contacts__text {
@@ -570,8 +492,8 @@
 		font-size: 28px;
 	}
 
-	.form-contacts__item textarea {
-		height: 168px;
+	.form-contacts {
+		--form-textarea-height: 168px;
 	}
 
 	.form-contacts button[type="submit"] {

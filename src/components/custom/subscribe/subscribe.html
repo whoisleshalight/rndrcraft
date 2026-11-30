@@ -18,15 +18,27 @@
 				</div>
 				<div class="info-subscribe__body">
 					<h3 class="info-subscribe__title _title-banner">Subscribe to be on mind!</h3>
-					<form class="info-subscribe__form form-subscribe" action="#" data-fls-subscribe>
-						<div class="form-subscribe__item">
-							<label for="subscribe" class="form-subscribe__label">Subscribe to be on mind</label>
-							<div class="form-subscribe__action">
-								<input data-fls-input id="subscribe" autocomplete="email" type="email" name="subscribe" required
-									data-error="Email address is invalid!" placeholder="YOUR EMAIL" class="input _typed">
-								<button data-fls-buttons type="submit" class="button btn-m">Subscribe</button>
-							</div>
-						</div>
+					<form class="info-subscribe__form form-subscribe" action="#" method="post" data-fls-form data-ui-preview-form>
+						<include src="@components/custom/accountfield/accountfield.html"
+							locals='{
+								"field": {
+									"id": "subscribe",
+									"name": "subscribe",
+									"label": "Subscribe to be on mind",
+									"type": "email",
+									"autocomplete": "email",
+									"placeholder": "YOUR EMAIL",
+									"className": "form-subscribe__item",
+									"controlClass": "form-subscribe__action",
+									"inputClass": "_typed",
+									"errorText": "Enter a valid email address.",
+									"action": {
+										"label": "Subscribe",
+										"className": "button btn-m"
+									}
+								}
+							}'>
+						</include>
 					</form>
 				</div>
 			</div>

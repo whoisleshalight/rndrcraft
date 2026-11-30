@@ -24,11 +24,17 @@ async function handleFormSubmit(event, form) {
 
     if (errorCount > 0) {
         event.preventDefault();
+        formValidate.focusFirstError(form);
 
         if (form.hasAttribute('data-fls-form-gotoerr')) {
             gotoBlock(form.dataset.flsFormGotoerr || '.--form-error');
         }
 
+        return;
+    }
+
+    if (form.hasAttribute('data-ui-preview-form')) {
+        event.preventDefault();
         return;
     }
 
@@ -83,6 +89,14 @@ async function handleFormSubmit(event, form) {
 }
 
 function getValidationField(target) {
+    if (target instanceof Element) {
+        const select = target.closest('.select')?.querySelector('select[data-fls-select]');
+
+        if (select) {
+            return select;
+        }
+    }
+
     if (
         target instanceof HTMLInputElement
         || target instanceof HTMLTextAreaElement
@@ -91,40 +105,38 @@ function getValidationField(target) {
         return target;
     }
 
-    if (target instanceof HTMLElement) {
-        return target.closest('.select')?.querySelector('select[data-fls-select]') ?? null;
-    }
-
     return null;
 }
 
 function shouldValidateField(field) {
-    if (!field || field.disabled) {
-        return false;
-    }
-
-    return field.hasAttribute('data-fls-form-validatenow')
-        || (field.required && field.form?.matches('.form-contacts'))
-        || (field.required && (
-            field.classList.contains('--form-error')
-            || field.classList.contains('--form-success')
-        ));
+    return field && !field.matches(':disabled') && field.type !== 'hidden';
 }
+
+const formControllers = new Map();
+const documentController = new AbortController();
 
 function initializeForms() {
     document.querySelectorAll('form[data-fls-form]').forEach((form) => {
+        if (formControllers.has(form)) {
+            return;
+        }
+
+        const controller = new AbortController();
+        const eventOptions = { signal: controller.signal };
+        formControllers.set(form, controller);
+
         if (!form.hasAttribute('data-fls-form-novalidate')) {
             form.noValidate = true;
         }
 
         form.addEventListener('submit', (event) => {
             handleFormSubmit(event, form);
-        });
+        }, { ...eventOptions, capture: true });
 
         form.addEventListener('reset', () => {
             // The native reset event owns cleanup; it must not trigger another reset.
             formValidate.formClean(form, false);
-        });
+        }, eventOptions);
 
         form.addEventListener('focusin', ({ target }) => {
             const field = getValidationField(target);
@@ -142,7 +154,7 @@ function initializeForms() {
             } else {
                 formValidate.removeError(field);
             }
-        });
+        }, eventOptions);
 
         form.addEventListener('focusout', ({ target, relatedTarget }) => {
             const field = getValidationField(target);
@@ -161,7 +173,7 @@ function initializeForms() {
             if (shouldValidateField(field)) {
                 formValidate.validateInput(field);
             }
-        });
+        }, eventOptions);
 
         const handleFieldChange = ({ target }) => {
             const field = getValidationField(target);
@@ -171,9 +183,9 @@ function initializeForms() {
             }
 
             if (field?.name && field.form) {
-                field.form.querySelectorAll('[data-fls-form-match]').forEach((matchingField) => {
+                field.form.querySelectorAll('[data-fls-form-match], [data-account-match]').forEach((matchingField) => {
                     if (
-                        matchingField.dataset.flsFormMatch === field.name
+                        (matchingField.dataset.flsFormMatch || matchingField.dataset.accountMatch) === field.name
                         && shouldValidateField(matchingField)
                         && (matchingField.value || matchingField.hasAttribute('aria-invalid'))
                     ) {
@@ -181,19 +193,35 @@ function initializeForms() {
                     }
                 });
             }
+
+            form.querySelectorAll('[aria-invalid="true"]:disabled').forEach((disabledField) => {
+                formValidate.removeError(disabledField);
+                formValidate.removeSuccess(disabledField);
+            });
         };
 
-        form.addEventListener('input', handleFieldChange);
-        form.addEventListener('change', handleFieldChange);
-    });
-
-    document.addEventListener('selectCallback', ({ detail }) => {
-        const field = detail.select;
-
-        if (shouldValidateField(field)) {
-            formValidate.validateInput(field);
-        }
+        form.addEventListener('input', handleFieldChange, eventOptions);
+        form.addEventListener('change', handleFieldChange, eventOptions);
     });
 }
 
-window.addEventListener('load', initializeForms);
+document.addEventListener('selectCallback', ({ detail }) => {
+    const field = detail.select;
+
+    if (field.form?.hasAttribute('data-fls-form') && shouldValidateField(field)) {
+        formValidate.validateInput(field);
+    }
+}, { signal: documentController.signal });
+
+if (document.readyState === 'complete') {
+    initializeForms();
+} else {
+    window.addEventListener('load', initializeForms, { once: true, signal: documentController.signal });
+}
+
+if (import.meta.hot) {
+    import.meta.hot.dispose(() => {
+        documentController.abort();
+        formControllers.forEach((controller) => controller.abort());
+    });
+}

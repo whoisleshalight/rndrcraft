@@ -1,0 +1,118 @@
+<section data-fls-registrationsection class="login registration" aria-labelledby="registration-title">
+	<div class="registration__container">
+		<div class="login__body registration__body">
+			<div class="login__scene registration__scene" aria-hidden="true"></div>
+			<div class="login__panel">
+				<div class="login__card registration__card">
+					<p class="login__badge">YOUR CREATIVE SPACE</p>
+					<div class="login__heading">
+						<h1 id="registration-title" class="login__title registration__title">CREATE YOUR ACCOUNT</h1>
+						<p class="login__description">Save your mockups, access your downloads, and keep track of your orders.</p>
+					</div>
+					<!-- WP: remove data-ui-preview-form when connecting registration. -->
+					<form class="login__form registration__form _loader-box def-form" data-fls-form data-fls-formloader
+						data-ui-preview-form action="#" method="post" aria-labelledby="registration-title">
+						<div class="registration__nameFields">
+							<include src="@components/custom/accountfield/accountfield.html"
+								locals='{
+									"field": {
+										"variant": "auth",
+										"id": "registration-first-name",
+										"name": "first_name",
+										"label": "First name",
+										"type": "text",
+										"autocomplete": "given-name",
+										"value": "",
+										"placeholder": "Enter your first name",
+										"minLength": 1,
+										"hint": "",
+										"match": "",
+										"separate": false
+									}
+								}'>
+							</include>
+							<include src="@components/custom/accountfield/accountfield.html"
+								locals='{
+									"field": {
+										"variant": "auth",
+										"id": "registration-last-name",
+										"name": "last_name",
+										"label": "Last name",
+										"type": "text",
+										"autocomplete": "family-name",
+										"value": "",
+										"placeholder": "Enter your last name",
+										"minLength": 1,
+										"hint": "",
+										"match": "",
+										"separate": false
+									}
+								}'>
+							</include>
+						</div>
+						<div class="registration__fullWidthField">
+							<include src="@components/custom/accountfield/accountfield.html"
+								locals='{
+									"field": {
+										"variant": "auth",
+										"id": "registration-email",
+										"errorText": "Enter a valid email address.",
+										"name": "email",
+										"label": "Email address",
+										"type": "email",
+										"autocomplete": "email",
+										"value": "",
+										"placeholder": "you@example.com",
+										"minLength": 1,
+										"hint": "",
+										"match": "",
+										"separate": false
+									}
+								}'>
+							</include>
+						</div>
+						<div class="registration__fullWidthField">
+							<include src="@components/custom/accountfield/accountfield.html"
+								locals='{
+									"field": {
+										"variant": "auth",
+										"id": "registration-password",
+										"name": "password",
+										"label": "Password",
+										"type": "password",
+										"autocomplete": "new-password",
+										"value": "",
+										"placeholder": "Create a password",
+										"minLength": 8,
+										"hint": "Use at least 8 characters.",
+										"match": "",
+										"separate": false
+									}
+								}'>
+							</include>
+						</div>
+						<include src="@components/forms/checkbox/checkbox.html"
+							locals='{
+								"checkbox": {
+									"id": "registration-updates",
+									"name": "newsletter",
+									"label": "Send me product updates and special offers.",
+									"variant": "plain",
+									"className": "registration__newsletter",
+									"required": true,
+									"errorText": "Please confirm your subscription."
+								}
+							}'>
+						</include>
+						<div class="login__submitGroup">
+							<button data-fls-buttons class="login__submit btn-2l" type="submit">Create account</button>
+							<p class="registration__policy">By creating an account, you agree to our
+								<a href="documents-template.html#tab-0-0">Terms of Use</a> and acknowledge our
+								<a href="documents-template.html#tab-0-2">Privacy Policy</a>.</p>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,7 +1,7 @@
 import Inputmask from "inputmask/lib/inputmask.js";
 import "inputmask/lib/extensions/inputmask.date.extensions.js";
 
-import { formValidate } from "@components/forms/_functions.js";
+import "../../forms/form/form.js";
 import { createConfirmationModal } from "../confirmationmodal/confirmationmodal.js";
 
 import "./paymentmethods.scss";
@@ -68,7 +68,6 @@ document.querySelectorAll("[data-fls-paymentmethods]").forEach((component) => {
 
 			if (isPreview) {
 				form.reset();
-				inputs.forEach((input) => formValidate.removeError(input));
 			}
 		}
 
@@ -99,7 +98,6 @@ document.querySelectorAll("[data-fls-paymentmethods]").forEach((component) => {
 
 	// Preview validation demonstrates field states only. WooCommerce/provider code owns real validation and submission.
 	if (isPreview) {
-		form.noValidate = true;
 		const maskOptions = {
 			cardNumber: { mask: "9999 9999 9999 9{1,4}[ 9{1,3}]" },
 			expiry: { alias: "datetime", inputFormat: "mm / yy", prefillYear: false },
@@ -122,37 +120,5 @@ document.querySelectorAll("[data-fls-paymentmethods]").forEach((component) => {
 			}).mask(input);
 		});
 
-		function validateInput(input) {
-			const inputValue = input.inputmask ? input.inputmask.unmaskedvalue() : input.value;
-
-			if (input.required && !inputValue.trim()) {
-				formValidate.addError(input, "This field is required.");
-				return false;
-			}
-
-			if (inputValue && input.inputmask && !input.inputmask.isComplete()) {
-				formValidate.addError(input, "Complete this field.");
-				return false;
-			}
-
-			formValidate.removeError(input);
-			return true;
-		}
-
-		inputs.forEach((input) => {
-			input.addEventListener("blur", () => validateInput(input), eventOptions);
-			input.addEventListener("input", () => {
-				if (input.hasAttribute("aria-invalid")) {
-					validateInput(input);
-				}
-			}, eventOptions);
-		});
-
-		form.addEventListener("submit", (event) => {
-			event.preventDefault();
-			const invalidInputs = inputs.filter((input) => !validateInput(input));
-			invalidInputs[0]?.focus();
-		}, eventOptions);
 	}
-
 });

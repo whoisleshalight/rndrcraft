@@ -12,27 +12,40 @@
 					</div>
 					<!--!! --sending -> _loader-box  -->
 					<form class="login__form _loader-box def-form " data-fls-formloader action="#" method="post"
-						data-login-form data-fls-form>
+						data-login-form data-fls-form data-ui-preview-form>
 						<div class="loader"></div>
-						<div class="login__field">
-							<label class="login__label" for="login-email">Email address</label>
-							<div class="login__control">
-								<input class="login__input" id="login-email" name="email" type="email" autocomplete="username"
-									pattern="[^\s@]+@[^\s@]+\.[^\s@]+" placeholder="you@example.com" data-fls-form-validatenow
-									data-fls-form-errtext="Enter a valid email address." required>
-							</div>
-						</div>
-						<div class="login__field">
-							<label class="login__label" for="login-password">Password</label>
-							<div class="login__password login__control">
-								<input class="login__input login__inputPassword" id="login-password" name="password"
-									type="password" autocomplete="current-password" placeholder="Enter your password"
-									data-fls-form-validatenow data-fls-form-errtext="This field is required." required>
-								<button class="login__passwordToggle" type="button" aria-label="Show password"
-									aria-controls="login-password" aria-pressed="false" data-login-password-toggle>
-									<img src="@img/login/show-password.svg" width="22" height="22" alt="">
-								</button>
-							</div>
+						<include src="@components/custom/accountfield/accountfield.html"
+							locals='{
+								"field": {
+									"id": "login-email",
+									"name": "email",
+									"label": "Email address",
+									"type": "email",
+									"autocomplete": "username",
+									"value": "",
+									"placeholder": "you@example.com",
+									"variant": "auth",
+									"pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+									"errorText": "Enter a valid email address."
+								}
+							}'>
+						</include>
+						<div class="login__passwordField">
+							<include src="@components/custom/accountfield/accountfield.html"
+								locals='{
+									"field": {
+										"id": "login-password",
+										"name": "password",
+										"label": "Password",
+										"type": "password",
+										"autocomplete": "current-password",
+										"value": "",
+										"placeholder": "Enter your password",
+										"variant": "auth",
+										"errorText": "This field is required."
+									}
+								}'>
+							</include>
 							<a class="login__forgot" href="#forgot-password">Forgot password?</a>
 						</div>
 						<div class="login__actions">
@@ -58,14 +71,22 @@
 					</div>
 					<form class="login__form _loader-box def-form" data-fls-form data-fls-formloader
 						data-login-recovery-form="request" action="#" method="post">
-						<div class="login__field">
-							<label class="login__label" for="recovery-email">Email address</label>
-							<div class="login__control">
-								<input class="login__input" id="recovery-email" name="email" type="email" autocomplete="email"
-									pattern="[^\s@]+@[^\s@]+\.[^\s@]+" placeholder="you@example.com" data-fls-form-validatenow
-									data-fls-form-errtext="Enter a valid email address." required>
-							</div>
-						</div>
+						<include src="@components/custom/accountfield/accountfield.html"
+							locals='{
+								"field": {
+									"id": "recovery-email",
+									"name": "email",
+									"label": "Email address",
+									"type": "email",
+									"autocomplete": "email",
+									"value": "",
+									"placeholder": "you@example.com",
+									"variant": "auth",
+									"pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+									"errorText": "Enter a valid email address."
+								}
+							}'>
+						</include>
 						<p class="login__feedback" data-login-feedback role="alert" hidden></p>
 						<div class="login__submitGroup">
 							<button data-fls-buttons class="login__submit btn-2l" type="submit">Send reset link →</button>
@@ -97,32 +118,39 @@
 					</div>
 					<form class="login__form _loader-box def-form" data-fls-form data-fls-formloader
 						data-login-recovery-form="reset" action="#" method="post">
-						<div class="login__field">
-							<label class="login__label" for="new-password">New password</label>
-							<div class="login__password login__control">
-								<input class="login__input login__inputPassword" id="new-password" name="password"
-									type="password" autocomplete="new-password" placeholder="Enter a new password"
-									data-fls-form-validatenow data-fls-form-errtext="This field is required." required>
-								<button class="login__passwordToggle" type="button" aria-label="Show password"
-									aria-controls="new-password" aria-pressed="false" data-login-password-toggle>
-									<img src="@img/login/show-password.svg" width="22" height="22" alt="">
-								</button>
-							</div>
-						</div>
-						<div class="login__field">
-							<label class="login__label" for="confirm-password">Confirm password</label>
-							<div class="login__password login__control">
-								<input class="login__input login__inputPassword" id="confirm-password"
-									name="password_confirmation" type="password" autocomplete="new-password"
-									placeholder="Confirm your new password" data-fls-form-validatenow
-									data-fls-form-errtext="This field is required." data-fls-form-match="password"
-									data-fls-form-match-errtext="Passwords do not match." required>
-								<button class="login__passwordToggle" type="button" aria-label="Show password"
-									aria-controls="confirm-password" aria-pressed="false" data-login-password-toggle>
-									<img src="@img/login/show-password.svg" width="22" height="22" alt="">
-								</button>
-							</div>
-						</div>
+						<include src="@components/custom/accountfield/accountfield.html"
+							locals='{
+								"field": {
+									"id": "new-password",
+									"name": "password",
+									"label": "New password",
+									"type": "password",
+									"autocomplete": "new-password",
+									"value": "",
+									"placeholder": "Enter a new password",
+									"variant": "auth",
+									"minLength": 8,
+									"errorText": "This field is required."
+								}
+							}'>
+						</include>
+						<include src="@components/custom/accountfield/accountfield.html"
+							locals='{
+								"field": {
+									"id": "confirm-password",
+									"name": "password_confirmation",
+									"label": "Confirm password",
+									"type": "password",
+									"autocomplete": "new-password",
+									"value": "",
+									"placeholder": "Confirm your new password",
+									"variant": "auth",
+									"minLength": 8,
+									"match": "password",
+									"errorText": "This field is required."
+								}
+							}'>
+						</include>
 						<p class="login__feedback" data-login-feedback role="alert" hidden></p>
 						<button data-fls-buttons class="login__submit btn-2l" type="submit">Reset password →</button>
 					</form>

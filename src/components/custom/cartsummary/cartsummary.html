@@ -40,14 +40,20 @@
 			<div class="cartSummary__promoPanel" id="cart-promo-panel">
 				<!-- WP: remove data-ui-preview-form and connect coupon validation and application. -->
 				<form class="cartSummary__promoContent" data-fls-form data-ui-preview-form action="#" method="post">
-					<div data-fls-accountfield class="accountField">
-						<label class="accountField__label" for="cart-promo-code">Enter promo code</label>
-						<div class="accountField__control">
-							<input data-fls-input class="input accountField__input" id="cart-promo-code" name="coupon_code"
-								type="text" autocomplete="off" placeholder="Promo code" required
-								data-fls-form-validatenow data-fls-form-errtext="Enter a promo code.">
-						</div>
-					</div>
+					<include src="@components/custom/accountfield/accountfield.html"
+						locals='{
+							"field": {
+								"id": "cart-promo-code",
+								"name": "coupon_code",
+								"label": "Enter promo code",
+								"type": "text",
+								"autocomplete": "off",
+								"value": "",
+								"placeholder": "Promo code",
+								"errorText": "Enter a promo code."
+							}
+						}'>
+					</include>
 					<button class="accountButton accountButton--secondary cartSummary__button" type="submit">Apply</button>
 				</form>
 			</div>

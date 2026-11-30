@@ -23,95 +23,191 @@
 						<div class="menu-mobile-filter__item item-menu-mobile-filter">
 							<div class="item-menu-mobile-filter__title">Categories</div>
 							<div class="item-menu-mobile-filter__content">
-								<div data-fls-checkbox class="checkbox">
-									<input id="filter-category-devices" class="checkbox__input" type="checkbox" value="1" name="form[]">
-									<label for="filter-category-devices" class="checkbox__label"><span class="checkbox__text">Devices</span></label>
-								</div>
-								<div data-fls-checkbox class="checkbox">
-									<input id="filter-category-branding" class="checkbox__input" type="checkbox" value="1" name="form[]">
-									<label for="filter-category-branding" class="checkbox__label"><span class="checkbox__text">Branding</span></label>
-								</div>
-								<div data-fls-checkbox class="checkbox">
-									<input id="filter-category-posters" class="checkbox__input" type="checkbox" value="1" name="form[]">
-									<label for="filter-category-posters" class="checkbox__label"><span class="checkbox__text">Posters</span></label>
-								</div>
-								<div data-fls-checkbox class="checkbox">
-									<input id="filter-category-outdoor" class="checkbox__input" type="checkbox" value="1" name="form[]">
-									<label for="filter-category-outdoor" class="checkbox__label"><span class="checkbox__text">Out
-											of home</span></label>
-								</div>
-								<div data-fls-checkbox class="checkbox">
-									<input id="filter-category-packaging" class="checkbox__input" type="checkbox" value="1" name="form[]">
-									<label for="filter-category-packaging" class="checkbox__label"><span class="checkbox__text">Packaging</span></label>
-								</div>
-								<div data-fls-checkbox class="checkbox">
-									<input id="filter-category-templates" class="checkbox__input" type="checkbox" value="1" name="form[]">
-									<label for="filter-category-templates" class="checkbox__label"><span class="checkbox__text">UX/UI
-											Templates</span></label>
-								</div>
-								<div data-fls-checkbox class="checkbox">
-									<input id="filter-category-graphics" class="checkbox__input" type="checkbox" value="1" name="form[]">
-									<label for="filter-category-graphics" class="checkbox__label"><span class="checkbox__text">Graphic
-											Elements</span></label>
-								</div>
+								<include src="@components/forms/checkbox/checkbox.html"
+									locals='{
+										"checkbox": {
+											"id": "filter-category-devices",
+											"name": "form[]",
+											"value": "1",
+											"label": "Devices"
+										}
+									}'>
+								</include>
+								<include src="@components/forms/checkbox/checkbox.html"
+									locals='{
+										"checkbox": {
+											"id": "filter-category-branding",
+											"name": "form[]",
+											"value": "1",
+											"label": "Branding"
+										}
+									}'>
+								</include>
+								<include src="@components/forms/checkbox/checkbox.html"
+									locals='{
+										"checkbox": {
+											"id": "filter-category-posters",
+											"name": "form[]",
+											"value": "1",
+											"label": "Posters"
+										}
+									}'>
+								</include>
+								<include src="@components/forms/checkbox/checkbox.html"
+									locals='{
+										"checkbox": {
+											"id": "filter-category-outdoor",
+											"name": "form[]",
+											"value": "1",
+											"label": "Out of home"
+										}
+									}'>
+								</include>
+								<include src="@components/forms/checkbox/checkbox.html"
+									locals='{
+										"checkbox": {
+											"id": "filter-category-packaging",
+											"name": "form[]",
+											"value": "1",
+											"label": "Packaging"
+										}
+									}'>
+								</include>
+								<include src="@components/forms/checkbox/checkbox.html"
+									locals='{
+										"checkbox": {
+											"id": "filter-category-templates",
+											"name": "form[]",
+											"value": "1",
+											"label": "UX/UI Templates"
+										}
+									}'>
+								</include>
+								<include src="@components/forms/checkbox/checkbox.html"
+									locals='{
+										"checkbox": {
+											"id": "filter-category-graphics",
+											"name": "form[]",
+											"value": "1",
+											"label": "Graphic Elements"
+										}
+									}'>
+								</include>
 							</div>
 						</div>
 					</if>
 					<div class="menu-mobile-filter__item item-menu-mobile-filter">
 						<div class="item-menu-mobile-filter__title">Type of resource</div>
 						<div class="item-menu-mobile-filter__content">
-							<div data-fls-checkbox class="checkbox">
-								<input id="filter-resource-iphone-15-pro" class="checkbox__input" type="checkbox" value="1" name="form[]">
-								<label for="filter-resource-iphone-15-pro" class="checkbox__label"><span class="checkbox__text">IPhone 15
-										Pro</span></label>
-							</div>
-							<div data-fls-checkbox class="checkbox">
-								<input id="filter-resource-iphone-15-pro-max" class="checkbox__input" type="checkbox" value="1" name="form[]">
-								<label for="filter-resource-iphone-15-pro-max" class="checkbox__label"><span class="checkbox__text">IPhone 15 Pro
-										Max</span></label>
-							</div>
-							<div data-fls-checkbox class="checkbox">
-								<input id="filter-resource-macbook" class="checkbox__input" type="checkbox" value="1" name="form[]">
-								<label for="filter-resource-macbook" class="checkbox__label"><span class="checkbox__text">MacBook Pro M3
-										14''</span></label>
-							</div>
-							<div data-fls-checkbox class="checkbox">
-								<input id="filter-resource-business-card" class="checkbox__input" type="checkbox" value="1" name="form[]">
-								<label for="filter-resource-business-card" class="checkbox__label"><span class="checkbox__text">Business
-										Card</span></label>
-							</div>
-							<div data-fls-checkbox class="checkbox">
-								<input id="filter-resource-business-letter" class="checkbox__input" type="checkbox" value="1" name="form[]">
-								<label for="filter-resource-business-letter" class="checkbox__label"><span class="checkbox__text">Business
-										Letter</span></label>
-							</div>
-							<div data-fls-checkbox class="checkbox">
-								<input id="filter-resource-billboard" class="checkbox__input" type="checkbox" value="1" name="form[]">
-								<label for="filter-resource-billboard" class="checkbox__label"><span class="checkbox__text">BillBoard</span></label>
-							</div>
-							<div data-fls-checkbox class="checkbox">
-								<input id="filter-resource-flyer" class="checkbox__input" type="checkbox" value="1" name="form[]">
-								<label for="filter-resource-flyer" class="checkbox__label"><span class="checkbox__text">Flyer</span></label>
-							</div>
+							<include src="@components/forms/checkbox/checkbox.html"
+								locals='{
+									"checkbox": {
+										"id": "filter-resource-iphone-15-pro",
+										"name": "form[]",
+										"value": "1",
+										"label": "IPhone 15 Pro"
+									}
+								}'>
+							</include>
+							<include src="@components/forms/checkbox/checkbox.html"
+								locals='{
+									"checkbox": {
+										"id": "filter-resource-iphone-15-pro-max",
+										"name": "form[]",
+										"value": "1",
+										"label": "IPhone 15 Pro Max"
+									}
+								}'>
+							</include>
+							<include src="@components/forms/checkbox/checkbox.html"
+								locals='{
+									"checkbox": {
+										"id": "filter-resource-macbook",
+										"name": "form[]",
+										"value": "1",
+										"label": "MacBook Pro M3 14&#39;&#39;"
+									}
+								}'>
+							</include>
+							<include src="@components/forms/checkbox/checkbox.html"
+								locals='{
+									"checkbox": {
+										"id": "filter-resource-business-card",
+										"name": "form[]",
+										"value": "1",
+										"label": "Business Card"
+									}
+								}'>
+							</include>
+							<include src="@components/forms/checkbox/checkbox.html"
+								locals='{
+									"checkbox": {
+										"id": "filter-resource-business-letter",
+										"name": "form[]",
+										"value": "1",
+										"label": "Business Letter"
+									}
+								}'>
+							</include>
+							<include src="@components/forms/checkbox/checkbox.html"
+								locals='{
+									"checkbox": {
+										"id": "filter-resource-billboard",
+										"name": "form[]",
+										"value": "1",
+										"label": "BillBoard"
+									}
+								}'>
+							</include>
+							<include src="@components/forms/checkbox/checkbox.html"
+								locals='{
+									"checkbox": {
+										"id": "filter-resource-flyer",
+										"name": "form[]",
+										"value": "1",
+										"label": "Flyer"
+									}
+								}'>
+							</include>
 						</div>
 					</div>
 					<div class="menu-mobile-filter__item item-menu-mobile-filter">
 						<div class="item-menu-mobile-filter__title">Sort by</div>
 						<div class="item-menu-mobile-filter__content">
 							<div data-fls-radio class="options">
-								<div class="options__item">
-									<input id="filter-sort-best-selling" class="options__input" checked type="radio" value="1" name="option">
-									<label for="filter-sort-best-selling" class="options__label"><span class="options__text">Best
-											selling</span></label>
-								</div>
-								<div class="options__item">
-									<input id="filter-sort-newest" class="options__input" type="radio" value="2" name="option">
-									<label for="filter-sort-newest" class="options__label"><span class="options__text">Newest</span></label>
-								</div>
-								<div class="options__item">
-									<input id="filter-sort-popular" class="options__input" type="radio" value="3" name="option">
-									<label for="filter-sort-popular" class="options__label"><span class="options__text">Popular</span></label>
-								</div>
+								<include src="@components/forms/radio/radio.html"
+									locals='{
+										"radio": {
+											"id": "filter-sort-best-selling",
+											"name": "option",
+											"value": "1",
+											"label": "Best selling",
+											"checked": true
+										}
+									}'>
+								</include>
+								<include src="@components/forms/radio/radio.html"
+									locals='{
+										"radio": {
+											"id": "filter-sort-newest",
+											"name": "option",
+											"value": "2",
+											"label": "Newest",
+											"checked": false
+										}
+									}'>
+								</include>
+								<include src="@components/forms/radio/radio.html"
+									locals='{
+										"radio": {
+											"id": "filter-sort-popular",
+											"name": "option",
+											"value": "3",
+											"label": "Popular",
+											"checked": false
+										}
+									}'>
+								</include>
 							</div>
 						</div>
 					</div>

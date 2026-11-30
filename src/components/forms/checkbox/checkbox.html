@@ -1,4 +1,20 @@
-<label data-fls-checkbox class="checkbox">
-	<input data-error="Помилка" class="checkbox__input" type="checkbox" value="1" name="form[]">
-	<span class="checkbox__text">Текст чекбоксу</span>
-</label>
+<scope with='({
+	checkbox: {
+		"variant": "",
+		"className": "",
+		"required": false,
+		"checked": false,
+		"value": "1",
+		"errorText": "",
+		...checkbox
+	}
+})'>
+<div data-fls-checkbox class="checkbox [[checkbox.variant ? 'checkbox--' + checkbox.variant : '']] [[checkbox.className || '']]">
+	<input class="checkbox__input" id="[[checkbox.id]]" type="checkbox" name="[[checkbox.name]]" value="[[checkbox.value || '1']]"
+		data-fls-form-errtext="[[checkbox.errorText || 'Please select this checkbox.']]"
+		[[checkbox.required?'required':'data-optional']] [[checkbox.checked?'checked':'data-unchecked']]>
+	<label class="checkbox__label" for="[[checkbox.id]]">
+		<span class="checkbox__text">[[checkbox.label]]</span>
+	</label>
+</div>
+</scope>

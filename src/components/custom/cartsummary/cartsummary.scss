@@ -142,10 +142,6 @@
 		padding-bottom: 24px;
 	}
 
-	[data-fls-form-error] {
-		animation: cartPromoErrorEnter 200ms ease both;
-	}
-
 	&__actions {
 		display: flex;
 		flex-direction: column;
@@ -176,19 +172,6 @@
 	}
 }
 
-@keyframes cartPromoErrorEnter {
-	from {
-		opacity: 0;
-		transform: translateY(-3px);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-
 @media (prefers-reduced-motion: reduce) {
 
 	.cartSummary__promoIcon::after,
@@ -196,9 +179,6 @@
 		transition: none;
 	}
 
-	.cartSummary [data-fls-form-error] {
-		animation: none;
-	}
 }
 
 @media (max-width: $laptopL) {

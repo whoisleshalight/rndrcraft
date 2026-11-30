@@ -1,4 +1,6 @@
 .checkbox {
+	--form-error-left: 0px;
+	--form-error-max-width: 100%;
 	position: relative;
 
 	&__input {
@@ -12,7 +14,8 @@
 		}
 
 		&:checked+.checkbox__label:before {
-			background: #000 url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M13.9749%203.91955C14.2955%204.18185%2014.3427%204.65437%2014.0804%204.97495L7.78573%2012.6685C7.27674%2013.2906%206.36783%2013.4009%205.72479%2012.9186L3.29998%2011.1C2.96861%2010.8515%202.90145%2010.3814%203.14998%2010.05C3.3985%209.71865%203.86861%209.65149%204.19998%209.90002L6.62479%2011.7186L12.9195%204.02509C13.1818%203.70451%2013.6543%203.65726%2013.9749%203.91955Z%22%20fill%3D%22%23CAF749%22%2F%3E%3C%2Fsvg%3E");
+			background-color: $mainColor;
+			background-image: url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M13.9749%203.91955C14.2955%204.18185%2014.3427%204.65437%2014.0804%204.97495L7.78573%2012.6685C7.27674%2013.2906%206.36783%2013.4009%205.72479%2012.9186L3.29998%2011.1C2.96861%2010.8515%202.90145%2010.3814%203.14998%2010.05C3.3985%209.71865%203.86861%209.65149%204.19998%209.90002L6.62479%2011.7186L12.9195%204.02509C13.1818%203.70451%2013.6543%203.65726%2013.9749%203.91955Z%22%20fill%3D%22%23CAF749%22%2F%3E%3C%2Fsvg%3E");
 		}
 	}
 
@@ -35,9 +38,9 @@
 			height: 24px;
 			border: 1px solid rgba(0, 0, 0, 0.20);
 			border-radius: toRem(6);
-			background-size: contain;
-			background-position: center !important;
-			background: transparent;
+			background-size: 18px 18px;
+			background-position: center;
+			background-color: transparent;
 			background-repeat: no-repeat;
 			transition: all 0.4s;
 		}
@@ -67,6 +70,51 @@
 
 		@media (min-width:toEm(575.98)) {
 			font-size: toRem(20);
+		}
+	}
+
+	&__input.--form-error + &__label::before {
+		border-color: #920000;
+	}
+
+	&--plain {
+		.checkbox__label,
+		.checkbox__input:checked + .checkbox__label {
+			align-items: center;
+			justify-content: flex-start;
+			flex-direction: row;
+			gap: var(--checkbox-gap, 16px);
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+		}
+
+		.checkbox__label::before {
+			align-self: center;
+			flex-basis: var(--checkbox-size, 24px);
+			width: var(--checkbox-size, 24px);
+			height: var(--checkbox-size, 24px);
+			border: 1.5px solid rgba(0, 0, 0, 0.45);
+			border-radius: $radius8;
+			background-color: $whiteColor;
+		}
+
+		.checkbox__input:checked + .checkbox__label::before {
+			background-color: $mainColor;
+		}
+
+		.checkbox__text {
+			color: $mainColor;
+			font-size: var(--checkbox-text-size, 14px);
+			font-weight: 500;
+			line-height: 1.3;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&__label,
+		&__label::before {
+			transition: none;
 		}
 	}
 }

@@ -1,10 +1,13 @@
-<div data-fls-radio class="options">
-	<label class="options__item">
-		<input class="options__input" checked type="radio" value="1" name="option">
-		<span class="options__text">Текст</span>
-	</label>
-	<label class="options__item">
-		<input class="options__input" type="radio" value="2" name="option">
-		<span class="options__text">Текст</span>
-	</label>
+<scope with='({
+	radio: {
+		"checked": false,
+		"required": false,
+		...radio
+	}
+})'>
+<div data-fls-radio class="options__item">
+	<input class="options__input" id="[[radio.id]]" type="radio" name="[[radio.name]]" value="[[radio.value]]"
+		[[radio.checked?'checked':'data-unchecked']] [[radio.required?'required':'data-optional']]>
+	<label class="options__label" for="[[radio.id]]"><span class="options__text">[[radio.label]]</span></label>
 </div>
+</scope>

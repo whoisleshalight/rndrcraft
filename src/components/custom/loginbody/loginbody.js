@@ -61,7 +61,7 @@ document.querySelectorAll("[data-fls-loginbody]").forEach((loginSection) => {
 					formValidate.removeError(input);
 					formValidate.removeSuccess(input);
 				});
-				view.querySelectorAll("[data-login-password-toggle]").forEach((button) => {
+				view.querySelectorAll("[data-account-password-toggle]").forEach((button) => {
 					button.setAttribute("aria-pressed", "false");
 					button.setAttribute("aria-label", "Show password");
 				});
@@ -211,26 +211,6 @@ document.querySelectorAll("[data-fls-loginbody]").forEach((loginSection) => {
 			resendButton.disabled = false;
 		}
 	}
-
-	loginSection.querySelectorAll("[data-login-password-toggle]").forEach((button) => {
-		const input = document.getElementById(button.getAttribute("aria-controls"));
-
-		if (!(input instanceof HTMLInputElement) || !loginSection.contains(input)) {
-			return;
-		}
-
-		button.addEventListener("click", () => {
-			const shouldShowPassword = input.type === "password";
-			input.type = shouldShowPassword ? "text" : "password";
-			button.setAttribute("aria-pressed", String(shouldShowPassword));
-			button.setAttribute("aria-label", shouldShowPassword ? "Hide password" : "Show password");
-		});
-	});
-
-	loginSection.querySelector("[data-login-form]")?.addEventListener("submit", (event) => {
-		// Authentication is supplied separately; never navigate with credentials.
-		event.preventDefault();
-	});
 
 	// The imported form module registers its load handler first, so it validates before submission.
 	window.addEventListener("load", () => {

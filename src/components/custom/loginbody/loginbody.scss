@@ -110,7 +110,6 @@
 	}
 
 	&__form,
-	&__field,
 	&__actions,
 	&__submitGroup {
 		display: flex;
@@ -124,94 +123,10 @@
 
 	}
 
-	&__field {
+	&__passwordField {
+		display: flex;
+		flex-direction: column;
 		gap: var(--field-gap);
-	}
-
-	&__control {
-		position: relative;
-		display: grid;
-		min-width: 0;
-
-		[data-fls-form-error] {
-			position: absolute;
-			top: calc(100% + 6px);
-			left: 24px;
-			max-width: calc(100% - 48px);
-			color: #920000;
-			font-size: 14px;
-			font-weight: 500;
-			line-height: 1.2;
-			animation: loginFeedbackReveal 0.24s ease-out;
-
-			@media (max-width: $tablet) {
-				font-size: 12px;
-			}
-		}
-	}
-
-	&__label {
-		font-size: var(--label-size);
-		font-weight: 600;
-		line-height: 1.2;
-		text-transform: uppercase;
-	}
-
-	&__input {
-		width: 100%;
-		min-width: 0;
-		height: var(--input-height);
-		padding-inline: var(--input-padding);
-		border: 1.5px solid rgba(0, 0, 0, 0.45);
-		border-radius: $radius24;
-		background-color: rgba(255, 255, 255, 0.74);
-		font-size: 16px;
-		line-height: 1.2;
-		transition: border-color 0.2s, background-color 0.2s;
-
-		&::placeholder {
-			color: rgba(0, 0, 0, 0.35);
-			opacity: 1;
-		}
-
-		&:focus {
-			border-color: $mainColor;
-		}
-
-		&.--form-error {
-			border-color: #920000;
-		}
-	}
-
-	&__inputPassword {
-		padding-right: 60px;
-	}
-
-	&__password {
-		position: relative;
-	}
-
-	&__passwordToggle {
-		position: absolute;
-		top: calc(var(--input-height) / 2);
-		right: 6px;
-		display: grid;
-		place-items: center;
-		transition: background-color 0.2s, box-shadow 0.2s;
-		width: 44px;
-		height: 44px;
-		border-radius: $radius14;
-		transform: translateY(-50%);
-
-		&[aria-pressed="true"] {
-			background-color: $greenColor;
-		}
-
-		@media (any-hover: hover) {
-			&:hover {
-				background-color: $greenColor;
-			}
-		}
 	}
 
 	&__forgot {
@@ -308,11 +223,11 @@
 
 	&__feedback {
 		color: #920000;
-		animation: loginFeedbackReveal 0.24s ease-out;
+		animation: formErrorReveal 0.24s ease-out;
 	}
 
 	[data-login-resend-status]:not([hidden]) {
-		animation: loginFeedbackReveal 0.24s ease-out;
+		animation: formErrorReveal 0.24s ease-out;
 	}
 
 	&__resend {
@@ -589,10 +504,6 @@
 			font-size: 18px;
 		}
 
-		&__passwordToggle {
-			// display: none;
-		}
-
 		&__register {
 			font-family: Arial, sans-serif;
 		}
@@ -618,10 +529,8 @@
 	@media (prefers-reduced-motion: reduce) {
 
 		&__card,
-		&__input,
 		&__switch::before,
 		&__submit,
-		&__passwordToggle,
 		&__textButton {
 			transition: none;
 		}
@@ -635,19 +544,8 @@
 
 		&__feedback,
 		[data-login-resend-status],
-		[data-fls-form-error],
 		&__form._loader-box::before {
 			animation: none;
 		}
-	}
-}
-
-@keyframes loginFeedbackReveal {
-	from {
-		opacity: 0;
-	}
-
-	to {
-		opacity: 1;
 	}
 }

@@ -1,4 +1,4 @@
-import { formValidate } from "@components/forms/_functions.js";
+import "../../forms/form/form.js";
 import { createConfirmationModal } from "../confirmationmodal/confirmationmodal.js";
 
 import "@components/custom/accountform/accountform.scss";
@@ -40,71 +40,6 @@ document.querySelectorAll("[data-fls-billingsection]").forEach((section) => {
 	form.addEventListener("reset", () => {
 		queueMicrotask(updateCompanyFields);
 	}, eventOptions);
-
-	// Removing this attribute hands submission and validation to WooCommerce.
-	if (form.hasAttribute("data-ui-preview-form")) {
-		const fields = Array.from(form.querySelectorAll('input:not([type="radio"]), select'));
-		form.noValidate = true;
-
-		function validateField(field) {
-			let errorMessage = "";
-
-			if (!field.matches(":disabled")) {
-				if (field.required && !field.value.trim()) {
-					errorMessage = "This field is required.";
-				} else if (field.type === "email" && field.value && !field.validity.valid) {
-					errorMessage = "Enter a valid email address.";
-				}
-			}
-
-			if (errorMessage) {
-				formValidate.addError(field, errorMessage);
-				return false;
-			}
-
-			formValidate.removeError(field);
-			return true;
-		}
-
-		form.addEventListener("submit", (event) => {
-			event.preventDefault();
-			const invalidFields = fields.filter((field) => !validateField(field));
-			const firstInvalidField = invalidFields[0];
-
-			if (firstInvalidField) {
-				const focusTarget = firstInvalidField.hidden
-					? firstInvalidField.parentElement.querySelector(".select__input") || firstInvalidField.parentElement.querySelector(".select__title")
-					: firstInvalidField;
-				focusTarget?.focus();
-			}
-		}, eventOptions);
-
-		form.addEventListener("focusout", (event) => {
-			if (fields.includes(event.target)) {
-				validateField(event.target);
-			}
-		}, eventOptions);
-
-		form.addEventListener("input", (event) => {
-			if (fields.includes(event.target) && event.target.hasAttribute("aria-invalid")) {
-				validateField(event.target);
-			}
-		}, eventOptions);
-
-		form.addEventListener("change", () => {
-			fields.filter((field) => field.matches(":disabled")).forEach((field) => formValidate.removeError(field));
-		}, eventOptions);
-
-		document.addEventListener("selectCallback", (event) => {
-			if (fields.includes(event.detail.select)) {
-				validateField(event.detail.select);
-			}
-		}, eventOptions);
-
-		form.addEventListener("reset", () => {
-			fields.forEach((field) => formValidate.removeError(field));
-		}, eventOptions);
-	}
 
 	updateCompanyFields();
 	const leaveDialog = section.querySelector("[data-billing-leave-dialog]");

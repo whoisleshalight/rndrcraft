@@ -1,19 +1,79 @@
-<div data-fls-accountfield class="accountField [[field.separate ? 'accountField--separate' : '']]">
+<scope with='({
+	field: {
+		"type": "text",
+		"name": "",
+		"autocomplete": "off",
+		"value": "",
+		"placeholder": "",
+		"minLength": 0,
+		"maxLength": 0,
+		"optional": false,
+		"variant": "",
+		"className": "",
+		"controlClass": "",
+		"inputClass": "",
+		"inputMode": "",
+		"pattern": ".*",
+		"errorText": "",
+		"match": "",
+		"mask": "",
+		"hint": "",
+		"separate": false,
+		"hideToggle": false,
+		"searchable": false,
+		"countries": false,
+		"selectVariant": "form",
+		"options": [],
+		"action": {
+			"label": "",
+			"className": ""
+		},
+		...field
+	}
+})'>
+<div data-fls-accountfield class="accountField [[field.separate ? 'accountField--separate' : '']] [[field.variant ? 'accountField--' + field.variant : '']] [[field.className || '']]">
 	<label class="accountField__label" for="[[field.id]]">[[field.label]]</label>
-	<div class="accountField__control">
-		<input class="accountField__input [[field.type === 'password' ? 'accountField__inputPassword' : '']]"
-			id="[[field.id]]" name="[[field.name]]" type="[[field.type]]" autocomplete="[[field.autocomplete]]"
-			value="[[field.value]]" placeholder="[[field.placeholder]]" minlength="[[field.minLength]]"
-			data-account-match="[[field.match]]" required
-			aria-describedby="[[field.hint ? field.id + '-hint' : '']]">
-		<if condition="field.type === 'password'">
-			<button class="accountField__passwordToggle" type="button" data-account-password-toggle
-				aria-controls="[[field.id]]" aria-label="Show password" aria-pressed="false">
-				<img src="@img/dashboard/show-password.svg" width="44" height="88" alt="">
-			</button>
+	<div class="accountField__control [[field.controlClass || '']]">
+		<if condition="field.type === 'textarea'">
+			<textarea data-fls-input class="accountField__input accountField__textarea" id="[[field.id]]" name="[[field.name]]"
+				autocomplete="[[field.autocomplete || 'off']]" placeholder="[[field.placeholder || '']]"
+				minlength="[[field.minLength || '']]" maxlength="[[field.maxLength || '']]"
+				data-fls-form-errtext="[[field.errorText || '']]"
+				[[field.optional?'data-optional':'required']]>[[field.value || '']]</textarea>
+		</if>
+		<elseif condition="field.type === 'select'">
+			<select id="[[field.id]]" name="[[field.name]]" autocomplete="[[field.autocomplete || 'off']]"
+				data-fls-select data-fls-select-scroll data-fls-select-modif="[[field.selectVariant || 'form']]"
+				[[field.searchable?'data-fls-select-search':'data-select-no-search']]
+				[[field.countries?'data-fls-select-countries-auto':'data-local-options']]
+				data-fls-select-countries-locale="en" data-fls-form-errtext="[[field.errorText || '']]"
+				[[field.optional?'data-optional':'required']]>
+				<each loop="option in field.options">
+					<option value="[[option.value]]" [[option.selected?'selected':'data-unselected']]>[[option.label]]</option>
+				</each>
+			</select>
+		</elseif>
+		<else>
+			<input data-fls-input class="accountField__input [[field.type === 'password' && !field.hideToggle ? 'accountField__inputPassword' : '']] [[field.inputClass || '']]"
+				id="[[field.id]]" name="[[field.name || '']]" type="[[field.type || 'text']]" autocomplete="[[field.autocomplete || 'off']]"
+				value="[[field.value || '']]" placeholder="[[field.placeholder || '']]" minlength="[[field.minLength || '']]"
+				maxlength="[[field.maxLength || '']]" pattern="[[field.pattern || '.*']]" inputmode="[[field.inputMode || (field.type === 'email' ? 'email' : 'text')]]"
+				data-fls-form-match="[[field.match || '']]" data-payment-mask="[[field.mask || '']]"
+				data-fls-form-errtext="[[field.errorText || '']]" [[field.optional?'data-optional':'required']]
+				aria-describedby="[[field.hint ? field.id + '-hint' : '']]">
+			<if condition="field.type === 'password' && !field.hideToggle">
+				<button class="accountField__passwordToggle" type="button" data-account-password-toggle
+					aria-controls="[[field.id]]" aria-label="Show password" aria-pressed="false">
+					<img src="@img/login/show-password.svg" width="22" height="22" alt="">
+				</button>
+			</if>
+		</else>
+		<if condition="field.action.label">
+			<button data-fls-buttons class="[[field.action.className || 'btn-2l']]" type="submit">[[field.action.label]]</button>
 		</if>
 	</div>
 	<if condition="field.hint">
 		<p class="accountField__hint" id="[[field.id]]-hint">[[field.hint]]</p>
 	</if>
 </div>
+</scope>

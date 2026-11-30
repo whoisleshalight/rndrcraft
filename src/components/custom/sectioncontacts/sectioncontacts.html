@@ -48,33 +48,89 @@
 				class="contacts__form form-contacts _loader-box " data-fls-formloader>
 				<div class="form-contacts__title">Send us a message</div>
 				<div class="form-contacts__inner">
-					<div class="form-contacts__item item-form-contacts">
-						<label for="contact-name" class="item-form-contacts__label">Name *</label>
-						<input required id="contact-name" data-fls-input autocomplete="name" type="text" name="form[]"
-							placeholder="" data-fls-form-errtext="This field is required." class="input">
-					</div>
-					<div class="form-contacts__item item-form-contacts">
-						<label for="contact-email" class="item-form-contacts__label">Email *</label>
-						<input id="contact-email" required type="email" name="form[email]"
-							data-fls-form-errtext="This field is required." data-fls-input autocomplete="email" placeholder=""
-							class="input">
-					</div>
+					<include src="@components/custom/accountfield/accountfield.html"
+						locals='{
+							"field": {
+								"id": "contact-name",
+								"name": "form[]",
+								"label": "Name *",
+								"type": "text",
+								"autocomplete": "name",
+								"value": "",
+								"placeholder": "",
+								"className": "form-contacts__item item-form-contacts",
+								"errorText": "This field is required."
+							}
+						}'>
+					</include>
+					<include src="@components/custom/accountfield/accountfield.html"
+						locals='{
+							"field": {
+								"id": "contact-email",
+								"name": "form[email]",
+								"label": "Email *",
+								"type": "email",
+								"autocomplete": "email",
+								"value": "",
+								"placeholder": "",
+								"className": "form-contacts__item item-form-contacts",
+								"errorText": "Enter a valid email address."
+							}
+						}'>
+					</include>
 				</div>
-				<div class="form-contacts__item item-form-contacts">
-					<label for="contact-subject" class="item-form-contacts__label">Subject *</label>
-					<select id="contact-subject" required name="form[]" data-fls-select data-fls-select-modif="form"
-						data-fls-form-errtext="This field is required.">
-						<option value="" selected>Select a topic</option>
-						<option value="2">Select</option>
-						<option value="3">Select</option>
-						<option value="4">Select 4</option>
-					</select>
-				</div>
-				<div class="form-contacts__item item-form-contacts">
-					<label for="contact-message" class="item-form-contacts__label">Message *</label>
-					<textarea id="contact-message" required data-fls-input autocomplete="off" name="form[]" placeholder=""
-						data-fls-form-errtext="This field is required." class="input"></textarea>
-				</div>
+				<include src="@components/custom/accountfield/accountfield.html"
+					locals='{
+						"field": {
+							"id": "contact-subject",
+							"name": "form[]",
+							"label": "Subject *",
+							"type": "select",
+							"autocomplete": "off",
+							"value": "",
+							"placeholder": "",
+							"className": "form-contacts__item item-form-contacts",
+							"errorText": "This field is required.",
+							"selectVariant": "form",
+							"countries": false,
+							"searchable": false,
+							"options": [
+								{
+									"value": "",
+									"label": "Select a topic",
+									"selected": true
+								},
+								{
+									"value": "2",
+									"label": "Select"
+								},
+								{
+									"value": "3",
+									"label": "Select"
+								},
+								{
+									"value": "4",
+									"label": "Select 4"
+								}
+							]
+						}
+					}'>
+				</include>
+				<include src="@components/custom/accountfield/accountfield.html"
+					locals='{
+						"field": {
+							"id": "contact-message",
+							"name": "form[]",
+							"label": "Message *",
+							"type": "textarea",
+							"autocomplete": "off",
+							"value": "",
+							"placeholder": "",
+							"className": "form-contacts__item item-form-contacts",
+							"errorText": "This field is required."
+						}
+					}'>
+				</include>
 				<div class="form-contacts__text">
 					By sending this message, you acknowledge our <a href="documents-template.html#tab-0-2">Privacy
 						Policy</a>.

@@ -20,37 +20,77 @@
 		data-payment-panel id="payment-method-form" aria-hidden="[[!paymentState.isFormExpanded]]" inert>
 		<div class="paymentMethods__formContent">
 			<!-- WP: remove data-ui-preview-form, use the gateway's form action/nonces, and replace the visual fields with its hosted fields. -->
-			<form class="paymentMethods__form" data-payment-form data-ui-preview-form action="#" method="post" autocomplete="off" aria-labelledby="payment-method-title">
+			<form class="paymentMethods__form" data-fls-form data-payment-form data-ui-preview-form action="#" method="post" autocomplete="off" aria-labelledby="payment-method-title">
 				<h3 class="paymentMethods__formTitle" id="payment-method-title">Add payment method</h3>
 				<div class="paymentMethods__providerFields" data-payment-provider-fields>
-					<div data-fls-accountfield class="accountField">
-						<label class="accountField__label" for="payment-cardholder">Cardholder name</label>
-						<div class="accountField__control">
-							<input class="accountField__input" id="payment-cardholder" type="text" required maxlength="100" placeholder="Name on card" autocomplete="off">
-						</div>
-					</div>
-					<div data-fls-accountfield class="accountField">
-						<label class="accountField__label" for="payment-card-number">Card number</label>
-						<div class="accountField__control">
-							<input class="accountField__input" id="payment-card-number" type="text" required
-								data-payment-mask="cardNumber" inputmode="numeric" maxlength="23" placeholder="0000 0000 0000 0000" autocomplete="off">
-						</div>
-					</div>
+					<include src="@components/custom/accountfield/accountfield.html"
+						locals='{
+							"field": {
+								"id": "payment-cardholder",
+								"name": "",
+								"label": "Cardholder name",
+								"type": "text",
+								"autocomplete": "off",
+								"value": "",
+								"placeholder": "Name on card",
+								"maxLength": 100,
+								"errorText": "This field is required."
+							}
+						}'>
+					</include>
+					<include src="@components/custom/accountfield/accountfield.html"
+						locals='{
+							"field": {
+								"id": "payment-card-number",
+								"name": "",
+								"label": "Card number",
+								"type": "text",
+								"autocomplete": "off",
+								"value": "",
+								"placeholder": "0000 0000 0000 0000",
+								"maxLength": 23,
+								"inputMode": "numeric",
+								"mask": "cardNumber",
+								"errorText": "This field is required."
+							}
+						}'>
+					</include>
 					<div class="paymentMethods__fieldRow">
-						<div data-fls-accountfield class="accountField">
-							<label class="accountField__label" for="payment-expiry">Expiry date</label>
-							<div class="accountField__control">
-								<input class="accountField__input" id="payment-expiry" type="text" required
-									data-payment-mask="expiry" inputmode="numeric" maxlength="7" placeholder="MM / YY" autocomplete="off">
-							</div>
-						</div>
-						<div data-fls-accountfield class="accountField">
-							<label class="accountField__label" for="payment-cvc">Security code</label>
-							<div class="accountField__control">
-								<input class="accountField__input" id="payment-cvc" type="password" required
-									data-payment-mask="securityCode" inputmode="numeric" maxlength="4" placeholder="CVC" autocomplete="off">
-							</div>
-						</div>
+						<include src="@components/custom/accountfield/accountfield.html"
+							locals='{
+								"field": {
+									"id": "payment-expiry",
+									"name": "",
+									"label": "Expiry date",
+									"type": "text",
+									"autocomplete": "off",
+									"value": "",
+									"placeholder": "MM / YY",
+									"maxLength": 7,
+									"inputMode": "numeric",
+									"mask": "expiry",
+									"errorText": "This field is required."
+								}
+							}'>
+						</include>
+						<include src="@components/custom/accountfield/accountfield.html"
+							locals='{
+								"field": {
+									"id": "payment-cvc",
+									"name": "",
+									"label": "Security code",
+									"type": "password",
+									"autocomplete": "off",
+									"value": "",
+									"placeholder": "CVC",
+									"maxLength": 4,
+									"inputMode": "numeric",
+									"mask": "securityCode",
+									"errorText": "This field is required.",
+									"hideToggle": true
+								}
+							}'>
+						</include>
 					</div>
 				</div>
 				<div class="paymentMethods__actions">

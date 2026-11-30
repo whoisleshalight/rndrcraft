@@ -105,38 +105,9 @@
 		overflow: hidden;
 	}
 
-	.accountField__input {
-		transition:
-			border-color 240ms ease,
-			background-color 240ms ease;
-	}
-
-	[data-fls-form-error] {
-		animation: billingMessageEnter 180ms ease both;
-	}
-
 	&__selectField {
 		position: relative;
 		z-index: 1;
-	}
-
-	&__selectField .select__title {
-		border: 1px solid rgba(0, 0, 0, 0.45);
-		background-color: rgba(255, 255, 255, 0.78);
-		font-size: 20px;
-		font-weight: 600;
-	}
-
-	&__selectField .select__value {
-		height: 62px;
-	}
-
-	&__selectField .select__content {
-		white-space: normal;
-	}
-
-	&__selectField .select__title[aria-invalid="true"] {
-		border-color: #920000;
 	}
 
 	&__note,
@@ -185,31 +156,15 @@
 
 }
 
-@keyframes billingMessageEnter {
-	from {
-		opacity: 0;
-		transform: translateY(-3px);
-	}
-
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.billingsection {
 		--billing-transition-duration: 0s;
 	}
 
-	.billingsection__radio,
-	.billingsection .accountField__input {
+	.billingsection__radio {
 		transition: none;
 	}
 
-	.billingsection [data-fls-form-error] {
-		animation: none;
-	}
 }
 
 @media (max-width: $pc) {

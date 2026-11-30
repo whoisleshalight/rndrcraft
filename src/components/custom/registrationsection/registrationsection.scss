@@ -1,0 +1,132 @@
+.registration {
+	--registration-label-size: 16px;
+	--form-label-size: var(--registration-label-size);
+	--form-field-gap: 8px;
+
+	&__nameFields {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+	}
+
+	&__form {
+		gap: var(--card-gap);
+	}
+
+	&__policy {
+		color: #64625d;
+		font-size: 12px;
+		line-height: 1.4;
+		text-align: center;
+
+		a {
+			font-weight: 700;
+			text-decoration: underline;
+			text-underline-offset: 2px;
+
+			@media (any-hover: hover) {
+				&:hover {
+					text-decoration: none;
+				}
+			}
+		}
+	}
+
+	@media (min-width: toEm(575.98)) {
+		--registration-label-size: 18px;
+		--checkbox-text-size: 16px;
+
+		&__nameFields {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		&__policy {
+			font-size: 14px;
+		}
+	}
+
+	@media (min-width: toEm(991.98)) {
+		--checkbox-size: 30px;
+		--checkbox-gap: 24px;
+		--form-hint-size: 16px;
+		&__scene::before {
+			top: 0;
+			left: 0;
+			width: 147.82%;
+			height: 100%;
+			background-image: url("@img/registration/brand-scene.webp");
+			background-size: cover;
+		}
+
+		&__scene::after {
+			background: linear-gradient(to right, rgba(0, 0, 0, 0.6) 17.177%, transparent);
+		}
+
+		&__fullWidthField .accountField__label {
+			min-height: 29px;
+		}
+
+	}
+
+	@media (min-width: toEm(1279.98)) {
+		--checkbox-text-size: 18px;
+		&__form {
+			gap: 36px;
+		}
+
+	}
+
+	@media (min-width: toEm(1599.98)) {
+		&__body {
+			min-height: 1142px;
+			padding-block: 86px;
+		}
+
+		&__title {
+			font-size: 54px;
+		}
+
+		&__scene::before {
+			top: 0.02%;
+			left: -9.23%;
+		}
+
+		&__scene::after {
+			background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.57));
+		}
+
+		&__policy {
+			font-family: Arial, sans-serif;
+		}
+	}
+
+	@media (min-width: toEm(1919.98)) {
+		&__body {
+			min-height: 1088px;
+		}
+
+		&__card {
+			width: 726px;
+		}
+
+		&__title {
+			letter-spacing: -0.01em;
+		}
+
+		&__scene::before {
+			top: 0;
+			left: 0.04%;
+			width: 124.24%;
+			height: 102.89%;
+		}
+
+		&__scene::after {
+			background: linear-gradient(to right, rgba(0, 0, 0, 0.6) 17.177%, transparent);
+		}
+
+		&__policy {
+			font-size: 15px;
+		}
+	}
+
+}

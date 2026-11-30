@@ -72,16 +72,6 @@ document.querySelectorAll("[data-fls-cartsummary]").forEach((summary) => {
 		completeTransition();
 	}, eventOptions);
 
-	// The shared form component owns validation; the preview never submits a coupon.
-	form.addEventListener("submit", (event) => {
-		if (!form.hasAttribute("data-ui-preview-form")) {
-			return;
-		}
-
-		event.preventDefault();
-		queueMicrotask(() => form.querySelector('[aria-invalid="true"]')?.focus());
-	}, eventOptions);
-
 	if (import.meta.hot) {
 		import.meta.hot.dispose(() => {
 			eventController.abort();

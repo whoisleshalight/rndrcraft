@@ -1,39 +1,13 @@
-import { formValidate } from "@components/forms/_functions.js";
+import "../../forms/form/form.js";
 
 import "./accountform.scss";
-
-function validateField(input) {
-	let errorMessage = "";
-	const matchingField = input.form.elements.namedItem(input.dataset.accountMatch);
-
-	if (!input.value.trim()) {
-		errorMessage = "This field is required.";
-	} else if (input.type === "email" && !input.validity.valid) {
-		errorMessage = "Enter a valid email address.";
-	} else if (input.minLength > 0 && input.value.length < input.minLength) {
-		errorMessage = `Use at least ${input.minLength} characters.`;
-	} else if (matchingField instanceof HTMLInputElement && input.value !== matchingField.value) {
-		errorMessage = "Passwords do not match.";
-	}
-
-	formValidate.removeError(input);
-
-	if (errorMessage) {
-		formValidate.addError(input, errorMessage);
-		return false;
-	}
-
-	return true;
-}
 
 document.querySelectorAll("[data-fls-accountform]").forEach((form) => {
 	const submitButton = form.querySelector('button[type="submit"]');
 	const feedback = form.querySelector("[data-account-form-feedback]");
-	const inputs = Array.from(form.querySelectorAll("input"));
 	const eventController = new AbortController();
 	const eventOptions = { signal: eventController.signal };
 	let activeRequest = null;
-	form.noValidate = true;
 
 	function setFeedback(message = "", state = "error") {
 		feedback.textContent = message;
@@ -41,24 +15,13 @@ document.querySelectorAll("[data-fls-accountform]").forEach((form) => {
 		feedback.hidden = !message;
 	}
 
-	inputs.forEach((input) => {
-		input.addEventListener("blur", () => validateField(input), eventOptions);
-		input.addEventListener("input", () => {
-			setFeedback();
-
-			if (input.hasAttribute("aria-invalid")) {
-				validateField(input);
-			}
-
-			inputs.forEach((matchingInput) => {
-				if (matchingInput.dataset.accountMatch === input.name && matchingInput.value) {
-					validateField(matchingInput);
-				}
-			});
-		}, eventOptions);
-	});
+	form.addEventListener("input", () => setFeedback(), eventOptions);
 
 	form.addEventListener("submit", async (event) => {
+		if (event.defaultPrevented) {
+			return;
+		}
+
 		event.preventDefault();
 
 		if (activeRequest) {
@@ -66,13 +29,6 @@ document.querySelectorAll("[data-fls-accountform]").forEach((form) => {
 		}
 
 		setFeedback();
-		const invalidInputs = inputs.filter((input) => !validateField(input));
-
-		if (invalidInputs.length) {
-			invalidInputs[0].focus();
-			return;
-		}
-
 		const endpoint = form.dataset.accountFormEndpoint;
 
 		// The account API supplies this URL; an unsaved change must never be reported as successful.
@@ -107,13 +63,6 @@ document.querySelectorAll("[data-fls-accountform]").forEach((form) => {
 
 			if (form.dataset.accountForm === "password") {
 				form.reset();
-				inputs.forEach((input) => {
-					input.type = "password";
-				});
-				form.querySelectorAll("[data-account-password-toggle]").forEach((toggle) => {
-					toggle.setAttribute("aria-pressed", "false");
-					toggle.setAttribute("aria-label", "Show password");
-				});
 				setFeedback("Your password has been updated.", "success");
 			} else {
 				setFeedback("Your personal information has been updated.", "success");

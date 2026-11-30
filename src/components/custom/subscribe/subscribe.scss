@@ -76,6 +76,8 @@
 }
 
 .form-subscribe {
+	--form-field-gap: 10px;
+	--form-error-color: #ffb7b7;
 	backdrop-filter: blur(toRem(44));
 	-webkit-backdrop-filter: blur(toRem(44));
 	background-color: rgba(0, 0, 0, 0.45);
@@ -85,7 +87,7 @@
 		padding-left: toRem(8);
 		padding-right: toRem(8);
 		padding-top: toRem(16);
-		padding-bottom: toRem(16);
+		padding-bottom: toRem(36);
 	}
 
 	@media (min-width: toEm(575.98)) {
@@ -96,7 +98,7 @@
 	@media (min-width: toEm(1279.98)) {
 		border-radius: $radius24;
 		padding-top: toRem(24);
-		padding-bottom: toRem(24);
+		padding-bottom: toRem(44);
 	}
 
 	@media (min-width: toEm(1599.98)) {
@@ -107,8 +109,7 @@
 
 	&__item {}
 
-	&__label {
-		margin-bottom: toRem(10);
+	.accountField__label {
 		font-weight: 600;
 
 		@media (min-width: toEm(1279.98)) {
@@ -133,7 +134,9 @@
 
 		input {
 			border: 2px solid #e2f6a6;
-			border-radius: $radius60 !important;
+			border-radius: $radius60;
+			background-color: transparent;
+			color: $whiteColor;
 			position: absolute;
 			top: 0;
 			left: 0;
@@ -168,8 +171,12 @@
 				border: 2px solid $greenColor;
 			}
 
+			&[aria-invalid="true"] {
+				border-color: var(--form-error-color);
+			}
+
 			&::placeholder {
-				color: $whiteColor !important;
+				color: $whiteColor;
 			}
 		}
 

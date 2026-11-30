@@ -10,11 +10,18 @@ document.querySelectorAll("[data-fls-accountfield]").forEach((field) => {
 
 	const eventController = new AbortController();
 
-	toggle.addEventListener("click", () => {
-		const shouldShowPassword = input.type === "password";
+	function setPasswordVisibility(shouldShowPassword) {
 		input.type = shouldShowPassword ? "text" : "password";
 		toggle.setAttribute("aria-pressed", String(shouldShowPassword));
 		toggle.setAttribute("aria-label", shouldShowPassword ? "Hide password" : "Show password");
+	}
+
+	toggle.addEventListener("click", () => {
+		setPasswordVisibility(input.type === "password");
+	}, { signal: eventController.signal });
+
+	input.form?.addEventListener("reset", () => {
+		setPasswordVisibility(false);
 	}, { signal: eventController.signal });
 
 	if (import.meta.hot) {
