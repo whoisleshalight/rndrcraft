@@ -130,11 +130,31 @@
 	}
 
 	&__body {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
+		overflow: hidden;
+		max-height: 368px;
+
+		&.--loading {
+			cursor: progress;
+		}
+	}
+
+	&__box {
 		min-height: 0;
 		overflow-y: auto;
-		max-height: 368px;
+		padding-top: 4px;
+		padding-bottom: 4px;
 		padding-right: 8px;
 		overscroll-behavior: contain;
+		transition: opacity 0.2s ease;
+
+		.menu-mini-cart__body.--loading > & {
+			opacity: 0;
+		}
+		transition: all 0.3s;
 
 		&::-webkit-scrollbar {
 			width: 4px;
@@ -151,9 +171,67 @@
 		}
 	}
 
-	&__box {
-		padding-top: 4px;
-		padding-bottom: 4px;
+	&__loader {
+		position: absolute;
+		inset: -10px;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.2s ease, visibility 0.2s ease;
+
+		.menu-mini-cart__body.--loading > & {
+			opacity: 1;
+			visibility: visible;
+			pointer-events: auto;
+		}
+	}
+
+	&__loadingIndicator {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		max-width: 100%;
+		padding: 12px 20px;
+		border: 1px solid rgba($greenColor, 0.24);
+		border-radius: 80px;
+		background-color: #171a13;
+		box-shadow: 0 8px 24px rgba($mainColor, 0.2);
+		color: $greenColor;
+
+		@media (max-height: toEm(479.98)) {
+			gap: 8px;
+			padding: 4px 12px;
+		}
+	}
+
+	&__spinner {
+		flex-shrink: 0;
+		width: 24px;
+		height: 24px;
+		border: 2px solid rgba($greenColor, 0.2);
+		border-top-color: currentColor;
+		border-right-color: currentColor;
+		border-radius: 50%;
+		animation: mini-cart-loader-spin 0.8s linear infinite;
+		animation-play-state: paused;
+
+		.menu-mini-cart__body.--loading & {
+			animation-play-state: running;
+		}
+
+		@media (max-height: toEm(479.98)) {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	&__loadingText {
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.4;
 	}
 
 	&__footer {
@@ -345,11 +423,24 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.mini-cart .cart-btn span,
 	.menu-mini-cart,
+	.menu-mini-cart__box,
+	.menu-mini-cart__loader,
 	.menu-mini-cart__close,
 	.menu-mini-cart__close svg path,
 	.item-menu-mini-cart__image img {
 		transition: none;
+	}
+
+	.menu-mini-cart__spinner {
+		animation: none;
+	}
+}
+
+@keyframes mini-cart-loader-spin {
+	to {
+		transform: rotate(360deg);
 	}
 }

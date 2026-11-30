@@ -19,7 +19,7 @@
 				</svg>
 			</button>
 		</div>
-		<div class="menu-mini-cart__body">
+		<div class="menu-mini-cart__body" aria-busy="false">
 			<div class="menu-mini-cart__box">
 				<div class="menu-mini-cart__item item-menu-mini-cart">
 					<a href="product-single.html" class="item-menu-mini-cart__image"><img src="@img/cart/iphone-preview.webp" alt="iPhone 15 Device Mockup" width="96" height="80"></a>
@@ -148,6 +148,12 @@
 					</div>
 				</div>
 
+			</div>
+			<div class="menu-mini-cart__loader">
+				<div class="menu-mini-cart__loadingIndicator" role="status" aria-live="polite">
+					<span class="menu-mini-cart__spinner" aria-hidden="true"></span>
+					<span class="menu-mini-cart__loadingText">Updating cart</span>
+				</div>
 			</div>
 		</div>
 		<div class="menu-mini-cart__footer">

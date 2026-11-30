@@ -4,8 +4,10 @@ document.querySelectorAll("[data-fls-minicart]").forEach((miniCart, index) => {
 	const toggle = miniCart.querySelector("[data-mini-cart-toggle]");
 	const menu = miniCart.querySelector("[data-mini-cart-menu]");
 	const closeButton = miniCart.querySelector("[data-mini-cart-close]");
+	const body = miniCart.querySelector(".menu-mini-cart__body");
+	const productList = body?.querySelector(".menu-mini-cart__box");
 
-	if (!toggle || !menu || !closeButton) {
+	if (!toggle || !menu || !closeButton || !body || !productList) {
 		return;
 	}
 
@@ -25,6 +27,22 @@ document.querySelectorAll("[data-fls-minicart]").forEach((miniCart, index) => {
 	}
 
 	setMenuOpen(false);
+
+	function syncLoadingState() {
+		const isLoading = body.classList.contains("--loading");
+
+		if (isLoading && productList.contains(document.activeElement)) {
+			closeButton.focus({ preventScroll: true });
+		}
+
+		body.setAttribute("aria-busy", String(isLoading));
+		productList.inert = isLoading;
+	}
+
+	// WP updates the list inside the box and controls loading through the body class.
+	const loadingObserver = new MutationObserver(syncLoadingState);
+	loadingObserver.observe(body, { attributes: true, attributeFilter: ["class"] });
+	syncLoadingState();
 
 	toggle.addEventListener("click", () => {
 		setMenuOpen(!miniCart.classList.contains("_active-menu"));
@@ -56,6 +74,9 @@ document.querySelectorAll("[data-fls-minicart]").forEach((miniCart, index) => {
 	if (import.meta.hot) {
 		import.meta.hot.dispose(() => {
 			eventController.abort();
+			loadingObserver.disconnect();
+			productList.inert = false;
+			body.setAttribute("aria-busy", "false");
 			setMenuOpen(false, menu.contains(document.activeElement));
 		});
 	}
