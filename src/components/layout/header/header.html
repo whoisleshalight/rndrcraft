@@ -17,7 +17,10 @@
 			</div>
 		</div>
 		<div data-fls-lp class="header__actions actions-header">
-			<button data-fls-buttons data-fls-icon type="button" aria-label="Open search" class="button search-open-btn  btn-s svg-icon--search"></button>
+			<include src="@components/custom/minicart/minicart.html"></include>
+			<button data-fls-buttons type="button" aria-label="Open search" class="button search-open-btn  btn-s">
+				<include src="@img/icons/search.svg"></include>
+			</button>
 
 			<ul class="actions-header__list">
 				<li class="actions-header__item">
@@ -32,7 +35,8 @@
 			</ul> <a data-fls-buttons href="#" class="actions-header__account-mobile btn-3l">
 				<span>Account</span>
 			</a>
-			<button type="button" data-fls-menu aria-label="Open menu" aria-expanded="false" class="menu__icon icon-menu"><span></span></button>
+			<button type="button" data-fls-menu aria-label="Open menu" aria-expanded="false"
+				class="menu__icon icon-menu"><span></span></button>
 		</div>
 	</div>
 </header>

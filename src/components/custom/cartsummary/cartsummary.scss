@@ -7,9 +7,12 @@
 	border: 1px solid rgba(0, 0, 0, 0.65);
 	border-radius: 24px;
 	line-height: 1.25;
-	@media (min-width:toEm(1279.98)){
-		  position: sticky;top: 120px;
+
+	@media (min-width:toEm(1279.98)) {
+		position: sticky;
+		top: 120px;
 	}
+
 	&__title {
 		font-size: 32px;
 		font-weight: 600;
@@ -164,8 +167,9 @@
 		text-align: center;
 		text-decoration: underline;
 		text-underline-offset: 2px;
-		@media (any-hover: hover){
-			&:hover{
+
+		@media (any-hover: hover) {
+			&:hover {
 				text-decoration: none;
 			}
 		}
@@ -186,6 +190,7 @@
 
 
 @media (prefers-reduced-motion: reduce) {
+
 	.cartSummary__promoIcon::after,
 	.cartSummary__continue {
 		transition: none;
@@ -197,6 +202,7 @@
 }
 
 @media (max-width: $laptopL) {
+
 	.cartSummary,
 	.cartSummary__totals {
 		gap: 24px;

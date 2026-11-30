@@ -1,4 +1,3 @@
-@use "@components/custom/icon/_mixins.scss" as icons;
 
 ._product-title {
 	font-weight: 600;
@@ -210,9 +209,10 @@
 			gap: toRem(8);
 			line-height: 160%;
 
-			&::before {
-				@include icons.svgIcon("cube");
-				font-size: toRem(16);
+			> svg {
+				display: inline-block;
+				width: toRem(16);
+				height: toRem(16);
 				flex: 0 0 toRem(16);
 			}
 

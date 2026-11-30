@@ -1,4 +1,3 @@
-@use "@components/custom/icon/_mixins.scss" as icons;
 .breadcrumb {
 	ul {
 		display: flex;
@@ -12,11 +11,11 @@
 			flex-direction: row-reverse;
 			gap: toRem(8);
 
-			&:not(:last-child) {
-				&::before {
-					@include icons.svgIcon("cube");
-					font-size: toRem(8);
-				}
+			> svg {
+				display: inline-block;
+				width: toRem(8);
+				height: toRem(8);
+				flex-shrink: 0;
 			}
 
 			&:last-child {

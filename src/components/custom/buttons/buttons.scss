@@ -133,7 +133,11 @@
 	border-radius: $radius20;
 	transition: all 0.4s;
 
-	&::before {
+	> svg {
+		display: inline-block;
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
 		font-size: toRem(32);
 		transition: all 0.4s;
 	}
@@ -142,7 +146,7 @@
 		&:hover {
 			background-color: $mainColor;
 
-			&::before {
+			> svg {
 				color: $greenColor;
 			}
 		}
@@ -152,8 +156,27 @@
 .btn-s {
 	background-color: $whiteColor;
 	transition: all 0.4s;
-
-	&::before {
+	&.cart-btn{svg {
+			path {
+				transition: all 0.4s;
+			}
+		}
+		@media (any-hover: hover){
+			&:hover{
+					svg {
+							path {
+								stroke: $greenColor;
+							}
+						}
+			}
+		}
+		
+	}
+	> svg {
+		display: inline-block;
+		width: 1em;
+		height: 1em;
+		flex-shrink: 0;
 		font-size: toRem(32);
 		transition: all 0.4s;
 	}
@@ -162,7 +185,7 @@
 		&:hover {
 			background-color: $mainColor;
 
-			&::before {
+			> svg {
 				color: $greenColor;
 			}
 		}
@@ -175,7 +198,7 @@
 		height: toRem(40);
 		flex: 0 0 toRem(40);
 
-		&::before {
+		> svg {
 			font-size: toRem(24);
 		}
 	}

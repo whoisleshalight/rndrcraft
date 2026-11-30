@@ -1,4 +1,3 @@
-@use "@components/custom/icon/_mixins.scss" as icons;
 
 // <SELECT>
 // Сніппет (HTML): sel
@@ -37,7 +36,6 @@
 // 		}
 
 // 		&:before {
-// 			@include icons.svgIcon("arrow");
 // 			align-self: stretch;
 // 			flex: 0 0 toRem(24);
 // 			height: toRem(24);
