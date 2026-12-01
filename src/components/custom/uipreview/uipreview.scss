@@ -16,10 +16,12 @@
 		gap: 20px;
 		label {
 			display: grid;
+			min-width: 0;
 			gap: 10px;
 			font-size: 14px;
 		}
 		select, button {
+			max-width: 100%;
 			min-height: 44px;
 			padding: 10px 16px;
 			border: 1px solid #151610;
@@ -29,6 +31,10 @@
 		}
 		button[aria-pressed="true"] {
 			background: #caf749;
+		}
+		button:disabled {
+			opacity: 0.5;
+			cursor: wait;
 		}
 	}
 	&__controls, &__links {
@@ -49,14 +55,11 @@
 	}
 	&__frame {
 		display: block;
-		width: 100%;
+		width: var(--preview-width, 100%);
 		height: 820px;
 		margin-inline: auto;
 		background: #fff;
 		border: 0;
-		&[data-mobile] {
-			width: 375px;
-		}
 	}
 	&__links {
 		margin-top: 28px;

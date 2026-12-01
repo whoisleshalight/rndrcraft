@@ -4,22 +4,36 @@
         <p class="uiPreview__intro">Перегляд станів верстки. Платежі, листи та збереження даних не виконуються.</p>
         <div class="uiPreview__toolbar">
             <label>Компонент<select data-preview-target>
-                <option value="account">Account</option><option value="billing">Billing</option>
+                <option value="account">Account: personal information</option><option value="password">Account: password</option>
+                <option value="login">Login</option><option value="registration">Registration</option>
+                <option value="recovery">Password recovery</option><option value="reset">Password reset</option>
+                <option value="billing">Billing</option><option value="contacts">Contacts</option>
                 <option value="subscribe">Subscribe</option><option value="card">Add card</option>
                 <option value="catalog">Catalog: all mockups</option><option value="devices">Catalog: devices</option>
                 <option value="collections">Catalog: collections</option><option value="search">Search results</option>
                 <option value="liveSearch">Search popup</option><option value="downloads">Downloads list</option>
-                <option value="orders">Orders list</option><option value="modal">Confirmation modal</option>
+                <option value="orders">Orders list</option><option value="modal">Remove cart item</option>
+                <option value="coupon">Remove coupon</option><option value="paymentRemove">Remove payment method</option>
+                <option value="paymentDefault">Default payment method</option><option value="billingLeave">Leave billing form</option>
+                <option value="logout">Log out confirmation</option>
                 <option value="cart">Cart operation</option><option value="download">Download button</option>
                 <option value="result">Order result</option><option value="verification">Verification email</option>
                 <option value="checkout">Stripe Checkout redirect</option><option value="payment">Retry payment in Stripe</option>
+                <option value="orderDetails">Order details: all statuses</option><option value="notFound">404 animation</option>
             </select></label>
-            <label>Ширина<select data-preview-width><option value="desktop">Desktop</option><option value="mobile">Mobile · 375px</option></select></label>
+            <label>Ширина<select data-preview-width>
+                <option value="desktop">Desktop · available width</option><option value="compact">Mobile · 320px</option>
+                <option value="mobile">Mobile · 375px</option><option value="tablet">Tablet · 768px</option>
+            </select></label>
             <div class="uiPreview__controls" data-preview-controls></div>
+            <button type="button" data-preview-reload>Перезавантажити приклад</button>
         </div>
         <p class="uiPreview__status" data-preview-status role="status" aria-live="polite">Завантаження прикладу…</p>
         <div class="uiPreview__stage"><iframe class="uiPreview__frame" title="Перегляд компонента" data-preview-frame src="asettings.html"></iframe></div>
         <nav class="uiPreview__links" aria-label="New screens">
+            <a href="files/woocommerce-integration.md" target="_blank" rel="noopener">Інструкція для WP ↗</a>
+            <a href="index.html" target="_blank" rel="noopener">Home / preloader ↗</a>
+            <a href="404.html" target="_blank" rel="noopener">404 ↗</a>
             <a href="emailverification.html" target="_blank" rel="noopener">Verification email ↗</a>
             <a href="cartsingle.html" target="_blank" rel="noopener">Cart → Stripe Checkout ↗</a>
             <a href="order-received.html" target="_blank" rel="noopener">Order result ↗</a>

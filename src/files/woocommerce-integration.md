@@ -17,6 +17,7 @@
 11. [Кошик, купони та оплата](#11-кошик-купони-та-оплата)
 12. [Каталог, пошук, Orders і Downloads](#12-каталог-пошук-orders-і-downloads)
 13. [Оновлення HTML і маршрути](#13-оновлення-html-і-маршрути)
+14. [UI preview і перевірка перед передачею](#14-ui-preview-і-перевірка-перед-передачею)
 
 ## 1. Підключення збірки
 
@@ -148,6 +149,8 @@ body.classList.remove('--loading');
 
 Busy модалки вимикає кнопки та Escape і показує spinner у Confirm. Контролер live search керує `_search-load`, aria-busy та inert результатів; запит і вставку даних підключити окремо. Стартові модулі зберегти: внутрішні сторінки залежать від data-fls-loaded для показу body. Старий effects/preloader не вмикати паралельно з webpreloader.
 
+Анімація логотипа прелоадера запускається класом `.load` після двох requestAnimationFrame: браузер спочатку має відмалювати початковий стан. Зберегти стартові inline-стилі з `<head>`, модуль ініціалізації, клас `load` та атрибут `data-fls-loaded` з поточної збірки. Не виставляти фінальний клас `.load` у PHP наперед і не переносити його додавання до іншого load-handler: це може прибрати анімацію при швидкому завантаженні з кешу. Для AJAX використовувати локальний busy відповідного компонента.
+
 ## 4. Contacts і Subscribe: успішне відправлення
 
 | Форма | Налаштування | Готова модалка |
@@ -163,7 +166,7 @@ Busy модалки вимикає кнопки та Escape і показує sp
 4. Зберегти data-form-success-dialog та відповідний dialog у HTML.
 5. На фактично прийняте звернення/підписку повернути HTTP 2xx і `{ "success": true }`. На помилку повернути failure, не success.
 
-Після успіху форма очиститься й відповідна модалка відкриється автоматично. Got it та Escape закривають її з анімацією й повертають фокус до форми. У preview-режимі вона не відкривається.
+Після успіху форма очиститься й відповідна модалка відкриється автоматично. Got it та Escape закривають її з анімацією й повертають фокус до форми. Submit у preview-режимі не відкриває success-модалку. Окрема кнопка success в ui-preview.html дозволяє переглянути її оформлення без відправлення форми.
 
 Якщо запит виконує інший скрипт або form plugin, після підтвердженого успіху викликати:
 
@@ -305,6 +308,7 @@ ID_FROM_SERVER у прикладі замінити реальним ідент�
 | #payment-remove-dialog | payment-remove | data-payment-method-id на кнопці або картці → context.paymentMethodId |
 | #payment-default-dialog | payment-default | data-payment-method-id на кнопці або картці → context.paymentMethodId |
 | [data-billing-leave-dialog] | billing-leave | context.destination формується з натиснутого посилання; перехід уже реалізований |
+| [data-account-logout-dialog] | account-logout | href посилання [data-account-logout] замінити на справжній захищений logout URL |
 
 У preview ID/key/code можуть бути null. Не відправляти дію без потрібного ідентифікатора. Поточний document.activeElement після відкриття — уже елемент діалогу; для початкової кнопки використовувати detail.trigger.
 
@@ -331,7 +335,7 @@ Failure залишає модалку відкритою. Викликати `co
 
 Cancel/Escape не виконують серверної дії. Close повертає фокус на opener, якщо він ще існує. Якщо opener видалений, після native close перевести фокус на наступну доступну дію. Клік по backdrop не закриває confirmation dialog. Не додавати open вручну й не замінювати showModal на show.
 
-Для billing-leave штатний перехід виконується автоматично. Якщо його потрібно перевизначити, синхронно викликати event.preventDefault() до першого await. Другий guard не додавати.
+Для billing-leave та account-logout штатний перехід виконується автоматично після підтвердження. Якщо його потрібно перевизначити, синхронно викликати event.preventDefault() до першого await. Другий guard не додавати. Cancel, Escape та закриття діалогу не повинні завершувати сесію або змінювати дані.
 
 ## 7. Billing: збереження та незбережені зміни
 
@@ -576,6 +580,14 @@ ui.downloads.setState(button, 'ready');
 
 ## 13. Оновлення HTML і маршрути
 
+Під час перенесення останніх UI-правок зберегти:
+
+- `.listState__symbol` з вкладеним SVG-зображенням `.listState__icon`: стрілка вирівняна по центру, а у loading її замінює CSS-spinner. Не підставляти замість зображення текстовий символ ↗. Нижче 768 px іконка, заголовок і текст розміщені вертикально по центру, Retry займає всю ширину.
+- `accountButton` та його модифікатори на Resend email / Back to login. Кнопки дій у картці деталей замовлення займають усю ширину картки; для pending і failed PHP має вивести готовий текст Pay for order / Try payment again. Шаблонні вирази `[[...]]` не повинні потрапляти в готовий HTML.
+- Однакові проміжки між полями Personal information / Password та спільний верхній відступ account-сторінок. Не додавати окремий збільшений відступ для Orders.
+- Загальне повідомлення Subscribe під полем: білий текст, 14 px, по центру, відступ зверху 8 px. Це `.form__status`, а не абсолютна помилка конкретного поля `[data-fls-form-error]`.
+- Повну розмітку 404, включно з маскою нуля, рамкою виділення, курсором і стікером. Послідовністю керує GSAP у pnfsection: виділення відкриває контур нуля, потім з’являються SELECTED: NOTHING і PAGE NOT FOUND. Зберегти reduced-motion поведінку та ресурси компонента.
+
 Зберігати корені mini-cart, billing/payment, dialog, toggle та panel nodes. Оновлювати внутрішні серверні дані/списки. Для нових generic-форм є `RNDRCRAFT.forms.init(root)`; повторний виклик не дублює handlers. Для нового dialog є modals.get(dialog). Універсального initAll для решти компонентів немає; повторний import того самого ESM не виконає його заново.
 
 Cart-remove, coupon-remove й payment actions делеговані у стабільних roots. Повна заміна цих roots або billing-section від’єднає старі handlers. Для таких сторінок використовувати стабільні обгортки чи повне завантаження документа. Lightbox/Swiper не дублювати другим gallery-plugin на тих самих елементах.
@@ -601,3 +613,35 @@ Cart URL отримати через wc_get_cart_url(), account endpoints — wc
 blog.html/article.html залишаються порожніми. ui-preview.html — локальний перегляд станів із перемикачами та iframe; pages2.html — покажчик збірки. Службові сторінки не додавати до публічної навігації магазину. Preview-кнопки не виконують backend-операцій; production-адаптери не підключати всередині preview.
 
 Поля, action URLs, nonces, token/order/item IDs перевіряти на сервері. На операціях перевіряти сесію й належність даних; nonce не замінює авторизацію. Персональні account/cart/checkout/reset/verification відповіді не віддавати іншій сесії через page/CDN cache. У клієнтські файли не додавати приватні ключі, SMTP credentials, PAN/CVC чи паролі.
+
+## 14. UI preview і перевірка перед передачею
+
+Відкрити [ui-preview.html](../ui-preview.html) через dev-сервер або сервер production-збірки. Перемикачі керують справжніми компонентами всередині iframe через RNDRCRAFT API; окремих копій їхньої розмітки немає.
+
+| Група | Що перевірити |
+| --- | --- |
+| Personal information, Password, Login, Registration, Recovery, Reset, Billing, Add card | ready, loading, validation, error |
+| Contacts, Subscribe | Ті самі стани та success-модалка |
+| Catalog, Devices, Collections, Search results/popup, Downloads, Orders | ready, loading, empty, error, end; Retry повертає preview у ready |
+| Remove cart item/coupon/payment method, Make default, Leave billing, Log out | ready, loading, error; кнопки підтвердження, Cancel, Escape та повернення фокуса |
+| Verification email | ready, loading, error, resent; однакова типографіка й ширина кнопок |
+| Cart operation, Download button, Order result, Stripe actions | Повідомлення, busy, доступність дій і збереження контексту замовлення |
+| Order details: all statuses | Сім готових сторінок: completed, processing, pending, on-hold, failed, refunded, cancelled |
+| 404 animation | Повна послідовність; «Перезавантажити приклад» запускає її знову |
+
+Ширини iframe: доступна desktop-ширина, 320, 375 та 768 px. Вони задають реальну ширину viewport без transform/scale. Кнопка перезавантаження зберігає вибраний компонент і стан. Під час переходу до іншої сторінки перемикачі станів тимчасово заблоковані.
+
+validation використовує наявний валідатор. Якщо всі поточні значення коректні, preview показує зразок помилки першого поля без очищення введених даних. success / resent лише показують UI; вони не підтверджують реальне відправлення листа. Order status перемикає статичні HTML-приклади, а не змінює замовлення.
+
+У iframe preview є додаткове блокування submit і `rndrcraft:confirm`: підтвердження показує інформаційний текст без видалення даних чи виходу. Це блокування існує лише на службовій preview-сторінці. Реальні серверні адаптери перевіряти на відповідних сторінках інтегрованої теми, поза iframe.
+
+Перед передачею:
+
+1. `npm run dev` — перевірити компоненти в dev-режимі.
+2. `npm run build` — отримати актуальний dist і автоматично оновлений woocommerce-assets-map.json. Не змішувати файли різних збірок.
+3. `npm run preview -- --host 127.0.0.1 --port 4173` — відкрити production-версію й повторити перевірку. Для автоматизованої перевірки запущеного сервера виконати `npm run test:integration`; потрібен локальний Chrome/Chromium, за потреби шлях задається CHROME_PATH. Інший URL сервера задається TEST_BASE_URL.
+4. Перевірити Home за посиланням у preview: перший вхід, звичайне перезавантаження з кешем, повторне перезавантаження. Логотип має анімуватися, а прелоадер завершуватися. Перевірити 404 після reload і з prefers-reduced-motion.
+5. На 320/375/768 px перевірити списки в empty/error/loading, центр іконки й тексту, ширину Retry, verification та order action кнопок. Помилки полів не повинні зміщувати сусідні поля; загальні повідомлення мають залишатися читабельними.
+6. Перевірити Log out на desktop і в розкритому mobile-меню: Cancel / Escape залишають на сторінці, повертають фокус; підтвердження в інтегрованій темі виконує реальний logout. Перевірити сім статусів замовлення та доступність оплати/завантаження за серверними правами.
+
+На Windows PowerShell за обмеженої execution policy використовувати `npm.cmd` замість `npm`. Фінальний пакет для WP-розробника — весь dist разом із files/woocommerce-integration.md та files/woocommerce-assets-map.json із тієї самої збірки.

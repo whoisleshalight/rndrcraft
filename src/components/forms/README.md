@@ -47,6 +47,7 @@
 | `searchable`, `countries`, `selectVariant` | Налаштування наявного custom select |
 | `mask`, `inputMode`, `hideToggle` | Маски платіжного preview та відображення CVC |
 | `action` | Кнопка відправки всередині обгортки, як у підписці: `{ label, className }` |
+| `separate: true` | Додатковий відступ для окремої групи полів; не використовувати для звичайного наступного email або confirm password |
 
 Не дублюйте стандартні порожні параметри в нових викликах компонента. У JSON всередині одинарних HTML-лапок апострофи потрібно записувати як `&#39;`.
 
@@ -62,6 +63,10 @@
 - `--form-input-height`, `--form-input-padding`, `--form-textarea-height` — розміри полів.
 - `--form-error-left`, `--form-error-max-width`, `--form-error-color` — повідомлення.
 - `--checkbox-size`, `--checkbox-gap`, `--checkbox-text-size` — звичайна галочка.
+
+Загальна серверна помилка `.form__status` оформлюється окремо від помилки поля й може займати місце у формі. Для Subscribe вона біла, по центру, з відступом 8 px. Не переносити це оформлення на абсолютні `[data-fls-form-error]` і не створювати друге повідомлення паралельно з `forms.setFeedback()`.
+
+У `ui-preview.html` є окремі приклади обох форм Account Settings, Login, Registration, Recovery, Reset, Contacts, Subscribe, Billing та Add card. Стан validation показує помилки без очищення значень, а success у Contacts/Subscribe відкриває готову модалку без запиту.
 
 ## Поведінка форм
 

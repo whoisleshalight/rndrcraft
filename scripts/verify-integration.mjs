@@ -623,7 +623,7 @@ try {
     await waitFor(() => evaluate(`!!document.querySelector('[data-preview-frame]').contentDocument?.querySelector('[data-list-root="catalog"]') && !!document.querySelector('[data-preview-frame]').contentWindow.RNDRCRAFT`), 'catalog preview');
     await evaluate(`document.querySelector('[data-preview-controls] [data-state="empty"]').click()`);
     assert.equal(await evaluate(`document.querySelector('[data-preview-frame]').contentDocument.querySelector('[data-list-root="catalog"]').dataset.listState`), 'empty');
-    for (const target of ['billing', 'subscribe', 'card', 'devices', 'collections', 'search', 'liveSearch', 'downloads', 'orders', 'modal', 'cart', 'download', 'result', 'verification', 'checkout', 'payment']) {
+    for (const target of ['password', 'login', 'registration', 'recovery', 'reset', 'billing', 'contacts', 'subscribe', 'card', 'devices', 'collections', 'search', 'liveSearch', 'downloads', 'orders', 'modal', 'coupon', 'paymentRemove', 'paymentDefault', 'billingLeave', 'logout', 'cart', 'download', 'result', 'verification', 'checkout', 'payment', 'notFound']) {
         await evaluate(`(() => {
             const select = document.querySelector('[data-preview-target]');
             select.value = ${JSON.stringify(target)};
@@ -633,6 +633,62 @@ try {
         await evaluate(`document.querySelector('[data-preview-controls] button:last-child').click()`);
         assert.equal(await evaluate(`document.querySelector('[data-preview-controls] button:last-child').getAttribute('aria-pressed')`), 'true', `Preview state: ${target}`);
     }
+    await evaluate(`(() => {
+        const select = document.querySelector('[data-preview-target]');
+        select.value = 'account';
+        select.dispatchEvent(new Event('change'));
+    })()`);
+    await waitFor(() => evaluate(`!document.querySelector('[data-preview-reload]').disabled`), 'account preview ready');
+    assert.equal(await evaluate(`(() => {
+        const page = document.querySelector('[data-preview-frame]').contentDocument;
+        const form = page.querySelector('[data-account-form="personal-information"]');
+        const values = Array.from(form.querySelectorAll('input'), (field) => field.value);
+        const height = form.getBoundingClientRect().height;
+        document.querySelector('[data-state="validation"]').click();
+        const error = form.querySelector('[data-fls-form-error]');
+        if (!error || page.defaultView.getComputedStyle(error).position !== 'absolute') throw Error('Validation error is not absolute');
+        if (Math.abs(form.getBoundingClientRect().height - height) > 1) throw Error('Validation shifted the form');
+        if (JSON.stringify(values) !== JSON.stringify(Array.from(form.querySelectorAll('input'), (field) => field.value))) throw Error('Preview cleared field values');
+        document.querySelector('[data-state="ready"]').click();
+        return !form.querySelector('[aria-invalid="true"]');
+    })()`), true, 'Preview validation preserves values, spacing and reset');
+    for (const width of ['compact', 'mobile', 'tablet', 'desktop']) {
+        const expectedWidth = { compact: 320, mobile: 375, tablet: 768 }[width];
+        await evaluate(`(() => {
+            const select = document.querySelector('[data-preview-width]');
+            select.value = ${JSON.stringify(width)};
+            select.dispatchEvent(new Event('change'));
+        })()`);
+        if (expectedWidth) {
+            await waitFor(() => evaluate(`document.querySelector('[data-preview-frame]').contentWindow.innerWidth === ${expectedWidth}`), `preview viewport: ${width}`);
+        }
+    }
+    await evaluate(`(() => {
+        const select = document.querySelector('[data-preview-target]');
+        select.value = 'logout';
+        select.dispatchEvent(new Event('change'));
+    })()`);
+    await waitFor(() => evaluate(`!!document.querySelector('[data-preview-frame]').contentDocument?.querySelector('[data-account-logout-dialog][open]')`), 'logout preview');
+    assert.equal(await evaluate(`(() => {
+        const frame = document.querySelector('[data-preview-frame]');
+        frame.contentDocument.querySelector('[data-account-logout-dialog] [data-confirmation-confirm]').click();
+        return frame.contentDocument.querySelector('[data-confirmation-feedback]').dataset.state;
+    })()`), 'info', 'Preview prevents real confirmation');
+    // Let the normal logout handler's microtask run before checking navigation.
+    assert.equal(await evaluate(`new URL(document.querySelector('[data-preview-frame]').contentWindow.location.href).pathname.endsWith('/dashboard.html')`), true, 'Preview does not log out');
+    await evaluate(`(() => {
+        const select = document.querySelector('[data-preview-target]');
+        select.value = 'orderDetails';
+        select.dispatchEvent(new Event('change'));
+    })()`);
+    await waitFor(() => evaluate(`!document.querySelector('[data-preview-reload]').disabled`), 'order details preview');
+    for (const state of ['completed', 'processing', 'pending', 'on-hold', 'failed', 'refunded', 'cancelled']) {
+        await evaluate(`document.querySelector('[data-preview-controls] [data-state="${state}"]').click()`);
+        await waitFor(() => evaluate(`!document.querySelector('[data-preview-reload]').disabled && document.querySelector('[data-state="${state}"]').getAttribute('aria-pressed') === 'true'`), `order preview: ${state}`);
+        assert.equal(await evaluate(`document.querySelector('[data-preview-frame]').contentDocument.querySelector('[data-order-status]').dataset.orderStatus`), state === 'pending' ? 'pending-payment' : state);
+    }
+    await evaluate(`document.querySelector('[data-preview-reload]').click()`);
+    await waitFor(() => evaluate(`!document.querySelector('[data-preview-reload]').disabled && document.querySelector('[data-state="cancelled"]').getAttribute('aria-pressed') === 'true'`), 'reload preserves selected state');
     console.log('PASS new commerce screens at desktop/mobile, order results and interactive preview');
     assert.deepEqual(runtimeErrors, [], 'Uncaught browser exceptions');
 } finally {
