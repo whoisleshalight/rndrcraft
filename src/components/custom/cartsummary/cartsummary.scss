@@ -1,4 +1,12 @@
 .cartSummary {
+	&__checkout {
+		width: 100%;
+	}
+
+	&__checkoutFeedback {
+		margin-top: 20px;
+	}
+
 	display: flex;
 	flex-direction: column;
 	gap: 36px;

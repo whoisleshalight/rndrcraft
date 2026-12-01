@@ -1,0 +1,30 @@
+<section data-fls-commerceflow data-fls-background data-order-result-state="paid" class="commerceFlow _background"><div class="commerceFlow__container"><div class="commerceFlow__result" data-order-result="paid" >
+        <span class="commerceFlow__symbol commerceFlow__symbol--paid" aria-hidden="true">✓</span>
+        <p class="commerceFlow__eyebrow">Thank you!</p>
+        <h1 class="commerceFlow__title">Your mockups are ready.</h1><p class="commerceFlow__intro">Your payment is confirmed. Find your files in My Downloads and start creating.</p>
+        <div class="commerceFlow__panel"><h2 class="commerceFlow__panelTitle">Order #RC-10242</h2><include src="@components/custom/commerceflow/items.html"></include><include src="@components/custom/commerceflow/totals.html"></include><a href="order-details.html">View order details ↗</a></div>
+        <div class="commerceFlow__actions"><a class="accountButton" href="downloads.html">Go to downloads</a></div>
+        <p class="commerceFlow__note"><a href="all_mockups.html">Continue exploring mockups</a></p>
+    </div>
+<div class="commerceFlow__result" data-order-result="pending" hidden>
+        <span class="commerceFlow__symbol commerceFlow__symbol--pending" aria-hidden="true">◷</span>
+        <p class="commerceFlow__eyebrow">Order received</p>
+        <h1 class="commerceFlow__title">We're confirming your payment.</h1><p class="commerceFlow__intro">Your order is saved. Downloads will become available when payment is confirmed. You can check the latest status in your order details.</p>
+        <div class="commerceFlow__panel"><h2 class="commerceFlow__panelTitle">Order #RC-10239</h2><include src="@components/custom/commerceflow/items.html"></include><include src="@components/custom/commerceflow/totals.html"></include><a href="order-details-on-hold.html">View order details ↗</a></div>
+        <div class="commerceFlow__actions"><a class="accountButton" href="order-details-on-hold.html">View order status</a></div>
+        <p class="commerceFlow__note"><a href="all_mockups.html">Continue exploring mockups</a></p>
+    </div>
+<div class="commerceFlow__result" data-order-result="failed" hidden>
+        <span class="commerceFlow__symbol commerceFlow__symbol--failed" aria-hidden="true">!</span>
+        <p class="commerceFlow__eyebrow">Let's try that again</p>
+        <h1 class="commerceFlow__title">Payment unsuccessful.</h1><p class="commerceFlow__intro">We could not confirm your payment. You can try again using another payment method or contact us for help.</p>
+        <div class="commerceFlow__panel"><h2 class="commerceFlow__panelTitle">Order #RC-10238</h2><include src="@components/custom/commerceflow/items.html"></include><include src="@components/custom/commerceflow/totals.html"></include><a href="order-details-failed.html">View order details ↗</a></div>
+        <div class="commerceFlow__actions">
+            <form data-fls-form data-ui-preview-form data-hosted-order-pay data-order-number="RC-10238" action="#" method="post">
+                <button class="accountButton" type="submit">Try payment again</button>
+                <p class="uiFeedback commerceFlow__feedback" data-form-feedback role="alert" hidden></p>
+            </form>
+            <a class="accountButton accountButton--secondary" href="contacts.html">Contact support</a>
+        </div>
+        <p class="commerceFlow__note"><a href="all_mockups.html">Continue exploring mockups</a></p>
+    </div></div></section>

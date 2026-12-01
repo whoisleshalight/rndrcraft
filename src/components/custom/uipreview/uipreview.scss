@@ -1,0 +1,69 @@
+.uiPreview {
+	padding-block: 140px 60px;
+	background: #efece8;
+	&__title {
+		font-size: clamp(32px, 4vw, 56px);
+	}
+	&__intro {
+		margin-block: 20px 28px;
+		font-size: 16px;
+		line-height: 1.5;
+	}
+	&__toolbar {
+		display: flex;
+		align-items: end;
+		flex-wrap: wrap;
+		gap: 20px;
+		label {
+			display: grid;
+			gap: 10px;
+			font-size: 14px;
+		}
+		select, button {
+			min-height: 44px;
+			padding: 10px 16px;
+			border: 1px solid #151610;
+			border-radius: 12px;
+			background: #fff;
+			font: inherit;
+		}
+		button[aria-pressed="true"] {
+			background: #caf749;
+		}
+	}
+	&__controls, &__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+	&__status {
+		margin-block: 24px 16px;
+		font-size: 14px;
+	}
+	&__stage {
+		overflow: auto;
+		padding: 1px;
+		border: 1px solid #151610;
+		border-radius: 16px;
+		background: #d8d5cc;
+	}
+	&__frame {
+		display: block;
+		width: 100%;
+		height: 820px;
+		margin-inline: auto;
+		background: #fff;
+		border: 0;
+		&[data-mobile] {
+			width: 375px;
+		}
+	}
+	&__links {
+		margin-top: 28px;
+		font-size: 16px;
+		line-height: 1.5;
+		a {
+			text-decoration: underline;
+		}
+	}
+}

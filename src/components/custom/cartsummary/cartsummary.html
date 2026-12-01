@@ -60,8 +60,11 @@
 		</details>
 	</else>
 	<div class="cartSummary__actions">
-		<!-- WP: replace with the real checkout URL. -->
-		<button class="accountButton cartSummary__button" type="button">Proceed to checkout</button>
+		<!-- WP: connect the server handler that prepares Woo order data and redirects to Stripe Checkout. -->
+		<form class="cartSummary__checkout" data-fls-form data-ui-preview-form data-hosted-checkout action="#" method="post">
+			<button class="accountButton cartSummary__button" type="submit">Proceed to checkout</button>
+			<p class="uiFeedback cartSummary__checkoutFeedback" data-form-feedback role="alert" hidden></p>
+		</form>
 		<a class="cartSummary__continue" href="all_mockups.html">Continue shopping</a>
 	</div>
 	<if condition="cartPromo.code">

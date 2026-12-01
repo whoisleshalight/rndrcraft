@@ -1,4 +1,4 @@
-<table data-fls-ordertable class="orderTable orderTable--[[variant]]" id="[[tableId]]">
+<table data-fls-ordertable data-list-content class="orderTable orderTable--[[variant]]" id="[[tableId]]">
 	<caption class="orderTable__caption">[[caption]]</caption>
 	<thead class="orderTable__head">
 		<tr>
@@ -15,7 +15,7 @@
 				<th class="orderTable__number" scope="row">#[[order.number]]</th>
 				<td class="orderTable__date"><time datetime="[[order.date]]">[[order.formattedDate]]</time></td>
 				<td class="orderTable__total">[[order.total]]</td>
-				<td class="orderTable__status"><span class="orderTable__statusLabel">[[order.status]]</span></td>
+				<td class="orderTable__status"><span class="orderTable__statusLabel" data-order-status="[[order.status.toLowerCase().replace(/ /g, '-')]]">[[order.status]]</span></td>
 				<td class="orderTable__action">
 					<a class="orderTable__details" href="[[order.href]]" aria-label="View details for order [[order.number]]">
 						<span class="orderTable__detailsText">View details</span>

@@ -4,7 +4,7 @@
 			<include src="@components/custom/accountsidebar/accountsidebar.html"
 				locals='{"currentPage":"downloads","currentHref":"downloads.html","currentLabel":"My Downloads","mobileLabel":"My Downloads","navigationId":"downloads-navigation"}'>
 			</include>
-			<div class="accountLayout__main">
+			<div data-list-root="downloads" data-list-empty-title="No downloads yet" data-list-empty-message="Your purchased mockups will appear here, ready for your next project." class="accountLayout__main">
 				<include src="@components/custom/accountheading/accountheading.html"
 					locals='{
 						"variant": "downloads",
@@ -45,15 +45,27 @@
 							"headingId": "downloads-products-title",
 							"title": "Purchased products",
 							"total": 48,
-							"summary": "Showing 6 of 48 products"
+							"summary": "Showing 10 of 48 products"
 						}'>
 					</include>
-					<ul class="downloadssection__list" id="downloads-products" data-downloads-list>
-						<each loop="purchase in [1, 2, 3, 4, 5, 6]">
+					<ul class="downloadssection__list" id="downloads-products" data-downloads-list data-list-content>
+						<each loop="purchase in [
+							{state: 'ready', label: 'Download', reason: ''},
+							{state: 'loading', label: 'Preparing…', reason: 'Your file is being prepared. This may take a moment.'},
+							{state: 'error', label: 'Try again', reason: 'We could not prepare your file. Please try again.'},
+							{state: 'unavailable', label: 'Unavailable', reason: 'This file is temporarily unavailable. Please contact support if you need help.'},
+							{state: 'expired', label: 'Access expired', reason: 'Your download access has expired. Please contact support to request access.'},
+							{state: 'limit-reached', label: 'Limit reached', reason: 'Your download limit has been reached. Please contact support if you need more downloads.'},
+							{state: 'pending-payment', label: 'Payment pending', reason: 'Complete payment for your order to unlock this download.'},
+							{state: 'processing', label: 'Processing', reason: 'Your payment is confirmed. This file will be available when your order is ready.'},
+							{state: 'refunded', label: 'Refunded', reason: 'Access to this file was removed after the order was refunded.'},
+							{state: 'cancelled', label: 'Cancelled', reason: 'This order was cancelled. Download access is not available.'}
+						]">
 							<li class="downloadssection__item" data-downloads-item data-product-name="Floating Phone Mockup"
 								data-product-category="devices">
 								<include src="@components/custom/purchaseproduct/purchaseproduct.html" locals='{
-										"variant": "downloads",
+										"variant": "[[variant]]",
+										"download": [[JSON.stringify(purchase)]],
 										"productTitle": "Floating Phone Mockup",
 										"productHref": "product-single.html",
 										"imageSrc": "@img/dashboard/floating-phone.webp",
@@ -66,13 +78,12 @@
 							</li>
 						</each>
 					</ul>
-					<p class="downloadssection__empty" data-downloads-empty hidden>No products found. Try another name or
-						category.</p>
 				</div>
+				<include src="@components/custom/uistates/listfeedback.html"></include>
 				<include src="@components/custom/accountpagination/accountpagination.html"
 					locals='{
 						"listId": "downloads-products",
-						"summary": "Showing 6 of 48 products"
+						"summary": "Showing 10 of 48 products"
 					}'>
 				</include>
 			</div>

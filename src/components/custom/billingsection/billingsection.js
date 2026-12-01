@@ -1,5 +1,6 @@
 import "../../forms/form/form.js";
 import { createConfirmationModal } from "../confirmationmodal/confirmationmodal.js";
+import { registerBillingController } from "../../../js/integration.js";
 
 import "@components/custom/accountform/accountform.scss";
 import "./billingsection.scss";
@@ -44,10 +45,12 @@ document.querySelectorAll("[data-fls-billingsection]").forEach((section) => {
 	updateCompanyFields();
 	const leaveDialog = section.querySelector("[data-billing-leave-dialog]");
 	let leaveConfirmation = null;
+	let unregisterBilling = null;
 
 	if (leaveDialog && form.hasAttribute("data-billing-unsaved-guard")) {
 		leaveConfirmation = createConfirmationModal(leaveDialog);
 		let shouldAllowNavigation = false;
+		let pendingDestination = null;
 
 		function getFormSnapshot() {
 			return JSON.stringify(Array.from(new FormData(form).entries()));
@@ -68,8 +71,30 @@ document.querySelectorAll("[data-fls-billingsection]").forEach((section) => {
 			return form.hasAttribute("data-billing-unsaved-guard") && getFormSnapshot() !== initialSnapshot;
 		}
 
+		function markSaved() {
+			initialSnapshot = getFormSnapshot();
+			shouldAllowNavigation = false;
+		}
+
+		unregisterBilling = registerBillingController(form, { markSaved, hasUnsavedChanges });
+
+		leaveDialog.addEventListener("rndrcraft:confirm", (event) => {
+			// Let bubbling integration handlers override the default navigation.
+			queueMicrotask(() => {
+				if (event.defaultPrevented || !pendingDestination || !leaveDialog.open) {
+					return;
+				}
+				shouldAllowNavigation = true;
+				window.location.assign(pendingDestination.href);
+			});
+		}, eventOptions);
+
+		leaveDialog.addEventListener("close", () => {
+			pendingDestination = null;
+		}, eventOptions);
+
 		document.addEventListener("click", (event) => {
-			if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !hasUnsavedChanges()) {
+			if (shouldAllowNavigation || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !hasUnsavedChanges()) {
 				return;
 			}
 
@@ -95,7 +120,8 @@ document.querySelectorAll("[data-fls-billingsection]").forEach((section) => {
 				return;
 			}
 
-			leaveConfirmation.open(link);
+			pendingDestination = destination;
+			leaveConfirmation.open(link, { action: "billing-leave", destination: destination.href });
 		}, eventOptions);
 
 		form.addEventListener("submit", (event) => {
@@ -118,6 +144,7 @@ document.querySelectorAll("[data-fls-billingsection]").forEach((section) => {
 		import.meta.hot.dispose(() => {
 			eventController.abort();
 			leaveConfirmation?.destroy();
+			unregisterBilling?.();
 		});
 	}
 });

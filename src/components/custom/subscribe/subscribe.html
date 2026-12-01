@@ -18,7 +18,8 @@
 				</div>
 				<div class="info-subscribe__body">
 					<h3 class="info-subscribe__title _title-banner">Subscribe to be on mind!</h3>
-					<form class="info-subscribe__form form-subscribe" action="#" method="post" data-fls-form data-ui-preview-form>
+					<form class="info-subscribe__form form-subscribe" action="#" method="post" data-fls-form data-ui-preview-form
+						data-form-success-dialog="#subscribe-success-dialog">
 						<include src="@components/custom/accountfield/accountfield.html"
 							locals='{
 								"field": {
@@ -45,3 +46,9 @@
 		</div>
 	</div>
 </section>
+<include src="@components/custom/formsuccessmodal/formsuccessmodal.html"
+	locals='{"successModal": {
+		"id": "subscribe-success-dialog",
+		"title": "Thank you for subscribing!",
+		"description": "Check your inbox for news, updates and confirmation instructions from RNDRCRAFT."
+	}}'></include>

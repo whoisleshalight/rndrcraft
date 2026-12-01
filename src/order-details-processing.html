@@ -1,0 +1,8 @@
+<template src="@components/templates/main/main.html" locals='{"title": "Order details \u2014 Processing | RNDRCRAFT", "lang": "en", "preloader": {"enable": "false", "once": "false"}, "keywords": "", "description": "Order details \u2014 Processing"}'>
+    <block name="header"><include src="@components/layout/header/header.html"></include></block>
+    <block name="main">
+        <include src="@components/custom/commerceflow/details.html" locals='{"order": {"file": "order-details-processing", "number": "RC-10241", "status": "Processing", "statusCode": "processing", "paymentStatus": "Paid", "paymentMethod": "Visa ending in 4242", "noticeState": "info", "notice": "Your payment is confirmed and your order is being prepared. An email will let you know when your downloads are ready.", "canDownload": false, "canPay": false}}'></include>
+    </block>
+    <block name="footer"><include src="@components/layout/footer/footer.html"></include></block>
+    <block name="popup"><include src="@components/custom/search/search.html"></include></block>
+</template>

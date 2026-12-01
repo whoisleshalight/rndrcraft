@@ -1,13 +1,13 @@
 <!-- _search-load -->
-<div data-fls-search role="dialog" aria-modal="true" aria-label="Search" class="search _search-obj">
+<div data-fls-search data-list-root="live-search" role="dialog" aria-modal="true" aria-label="Search" class="search _search-obj">
 	<div class="search__wrapper">
-		<form action="#" class="search__form form-search">
-			<input data-fls-input autocomplete="off" type="text" name="form[]" placeholder="Type to search" class="input">
+		<form action="search.html" method="get" class="search__form form-search">
+			<input data-fls-input autocomplete="off" type="text" name="s" placeholder="Type to search" class="input">
 			<button data-fls-buttons type="button" aria-label="Close search" class="button btn-2s search-close-btn">
 				<include src="@img/icons/close.svg"></include>
 			</button>
 		</form>
-		<div class="search__result result-search">
+		<div class="search__result result-search" data-list-content>
 			<div class="result-search__item item-search-result">
 				<div class="item-search-result__picture ">
 					<img class="ibg" src="@img/search/01.jpg" alt="Image">
@@ -45,8 +45,9 @@
 				</div>
 			</div>
 		</div>
-		<div class="search__action">
+		<div class="search__action" data-list-content>
 			<a class="search__all-results-link" href="#">+32 results</a>
 		</div>
+		<include src="@components/custom/uistates/listfeedback.html"></include>
 	</div>
 </div>

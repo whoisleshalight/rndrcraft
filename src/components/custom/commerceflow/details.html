@@ -1,0 +1,84 @@
+<section data-fls-commerceflow data-fls-orderdetails data-fls-accountlayout data-fls-background
+	class="orderDetails accountLayout accountLayout--orders _background" aria-labelledby="order-details-title">
+	<div class="accountLayout__container">
+		<div class="accountLayout__grid">
+			<include src="@components/custom/accountsidebar/accountsidebar.html"
+				locals='{"currentPage":"orders","currentHref":"orders.html","currentLabel":"Orders","mobileLabel":"Orders","navigationId":"order-details-navigation"}'>
+			</include>
+			<div class="accountLayout__main orderDetails__main">
+				<a class="orderDetails__back" href="orders.html">← <span>All orders</span></a>
+				<div data-fls-accountheading class="accountHeading accountHeading--orders">
+					<h1 class="accountHeading__title orderDetails__title" id="order-details-title">Order #[[order.number]]
+					</h1>
+					<p class="accountHeading__description">Placed on December 01, 2026</p>
+					<div>
+						<span class="commerceFlow__status" data-order-status="[[order.statusCode]]">[[order.status]]</span>
+					</div>
+				</div>
+				<p class="uiFeedback orderDetails__notice" data-state="[[order.noticeState]]"
+					role="[[order.noticeState === 'error' ? 'alert' : 'status']]">[[order.notice]]</p>
+				<div class="orderDetails__content">
+					<div class="commerceFlow__panel orderDetails__panel">
+						<h2 data-fls-accountlistheading class="accountListHeading__title orderDetails__panelTitle">Your
+							mockups</h2>
+						<include src="@components/custom/commerceflow/items.html"></include>
+						<include src="@components/custom/commerceflow/totals.html"></include>
+						<if condition="order.statusCode === 'refunded'">
+							<dl class="commerceFlow__summary">
+								<div class="commerceFlow__row">
+									<dt>Refunded</dt>
+									<dd>$30.00</dd>
+								</div>
+								<div class="commerceFlow__row">
+									<dt>Net paid</dt>
+									<dd>$0.00</dd>
+								</div>
+							</dl>
+						</if>
+						<if
+							condition="order.canDownload || order.canPay || order.statusCode === 'cancelled' || order.statusCode === 'refunded'">
+							<div class="commerceFlow__actions">
+								<if condition="order.canDownload">
+									<a class="accountButton" href="downloads.html">Go to downloads</a>
+								</if>
+								<if condition="order.canPay">
+									<form data-fls-form data-ui-preview-form data-hosted-order-pay
+										data-order-number="[[order.number]]" action="#" method="post">
+										<button class="accountButton" type="submit">[[order.statusCode === 'failed' ? 'Try payment
+											again' : 'Pay for order']]</button>
+										<p class="uiFeedback commerceFlow__feedback" data-form-feedback role="alert" hidden></p>
+									</form>
+								</if>
+								<if condition="order.statusCode === 'cancelled' || order.statusCode === 'refunded'">
+									<a class="accountButton accountButton--secondary" href="all_mockups.html">Explore mockups</a>
+								</if>
+							</div>
+						</if>
+					</div>
+					<div class="commerceFlow__panel orderDetails__panel">
+						<h2 data-fls-accountlistheading class="accountListHeading__title orderDetails__panelTitle">Billing
+							&amp; payment</h2>
+						<dl class="commerceFlow__summary">
+							<div class="commerceFlow__row">
+								<dt>Payment method</dt>
+								<dd>[[order.paymentMethod]]</dd>
+							</div>
+							<div class="commerceFlow__row">
+								<dt>Payment status</dt>
+								<dd>[[order.paymentStatus]]</dd>
+							</div>
+						</dl>
+						<address class="commerceFlow__address">
+							Alex Morgan<br>
+							24 Studio Street<br>
+							London, SW1A 1AA<br>
+							United Kingdom<br>
+							hello@example.com
+						</address>
+						<p class="commerceFlow__note">Need help with this order? <a href="contacts.html">Get in touch</a></p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,31 @@
+<section data-fls-uipreview class="uiPreview">
+    <div class="uiPreview__container">
+        <h1 class="uiPreview__title">UI states preview</h1>
+        <p class="uiPreview__intro">Перегляд станів верстки. Платежі, листи та збереження даних не виконуються.</p>
+        <div class="uiPreview__toolbar">
+            <label>Компонент<select data-preview-target>
+                <option value="account">Account</option><option value="billing">Billing</option>
+                <option value="subscribe">Subscribe</option><option value="card">Add card</option>
+                <option value="catalog">Catalog: all mockups</option><option value="devices">Catalog: devices</option>
+                <option value="collections">Catalog: collections</option><option value="search">Search results</option>
+                <option value="liveSearch">Search popup</option><option value="downloads">Downloads list</option>
+                <option value="orders">Orders list</option><option value="modal">Confirmation modal</option>
+                <option value="cart">Cart operation</option><option value="download">Download button</option>
+                <option value="result">Order result</option><option value="verification">Verification email</option>
+                <option value="checkout">Stripe Checkout redirect</option><option value="payment">Retry payment in Stripe</option>
+            </select></label>
+            <label>Ширина<select data-preview-width><option value="desktop">Desktop</option><option value="mobile">Mobile · 375px</option></select></label>
+            <div class="uiPreview__controls" data-preview-controls></div>
+        </div>
+        <p class="uiPreview__status" data-preview-status role="status" aria-live="polite">Завантаження прикладу…</p>
+        <div class="uiPreview__stage"><iframe class="uiPreview__frame" title="Перегляд компонента" data-preview-frame src="asettings.html"></iframe></div>
+        <nav class="uiPreview__links" aria-label="New screens">
+            <a href="emailverification.html" target="_blank" rel="noopener">Verification email ↗</a>
+            <a href="cartsingle.html" target="_blank" rel="noopener">Cart → Stripe Checkout ↗</a>
+            <a href="order-received.html" target="_blank" rel="noopener">Order result ↗</a>
+            <a href="order-details.html" target="_blank" rel="noopener">Order details ↗</a>
+            <a href="orders.html" target="_blank" rel="noopener">All order status examples ↗</a>
+            <a href="order-details-pending.html" target="_blank" rel="noopener">Pay existing order in Stripe ↗</a>
+        </nav>
+    </div>
+</section>

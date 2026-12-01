@@ -6,6 +6,45 @@
 	min-height: 142px;
 	padding-block: 24px;
 
+	&__feedback {
+		grid-column: 1 / -1;
+		margin-top: 16px;
+	}
+
+	&__download:disabled:not([data-download-state="loading"]) {
+		border-color: #d0cec6;
+		background: #e4e2db;
+		color: #65645f;
+		.purchaseProduct__downloadIcon {
+			display: none;
+		}
+	}
+
+	&__download[data-download-state="error"] {
+		border-color: #b77e75;
+		background: #fff0ed;
+		color: #852e22;
+		.purchaseProduct__downloadIcon {
+			display: none;
+		}
+	}
+
+	&__download[data-download-state="loading"] {
+		cursor: progress;
+		.purchaseProduct__downloadIcon {
+			display: none;
+		}
+		&::after {
+			content: '';
+			width: 16px;
+			height: 16px;
+			border: 2px solid #caf749;
+			border-right-color: transparent;
+			border-radius: 50%;
+			animation: uiStateSpin .75s linear infinite;
+		}
+	}
+
 	&__imageLink {
 		overflow: hidden;
 		border-radius: 12px;
@@ -64,7 +103,7 @@
 		line-height: 1;
 		transition: border-color 0.3s, background-color 0.3s, color 0.3s;
 
-		&:disabled {
+		&:disabled:not([data-download-state="loading"]) {
 			cursor: not-allowed;
 		}
 

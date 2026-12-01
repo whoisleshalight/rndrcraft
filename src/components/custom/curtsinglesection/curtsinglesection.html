@@ -1,6 +1,7 @@
 <section data-fls-curtsinglesection data-fls-cartlayout data-fls-background class="cart-main _background" aria-labelledby="cart-title">
 	<div class="cart-main__container">
 		<include src="@components/custom/cartlayout/cartheading.html"></include>
+		<p class="uiFeedback" data-cart-feedback role="alert" aria-live="polite" hidden></p>
 		<div class="cart-main__content">
 			<ul class="cart-main__items" aria-label="Cart items">
 				<each loop="product in [

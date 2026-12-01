@@ -1,4 +1,5 @@
 import { addTouchAttr, addLoadedAttr } from '@js/common/functions.js';
+import './integration.js';
 
 addTouchAttr();
 addLoadedAttr();
@@ -23,7 +24,4 @@ document.addEventListener('focusout', ({ target }) => {
         target.classList.remove('_form-focus');
         target.parentElement.classList.remove('_form-focus');
     }
-});
-document.addEventListener('submit', (event) => {
-    if (event.target.matches('[data-fls-subscribe], .search__form')) event.preventDefault();
 });

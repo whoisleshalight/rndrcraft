@@ -42,7 +42,7 @@ async function detectInitialCountry(select, hasUserInteracted) {
 		const result = await response.json();
 		const country = typeof result?.country === 'string' ? result.country.toUpperCase() : '';
 
-		if (!countryCodes.has(country)) {
+		if (!countryCodes.has(country) || !Array.from(select.options).some((option) => option.value === country)) {
 			throw new Error('Country lookup returned an unsupported country code.');
 		}
 
@@ -79,7 +79,11 @@ document.querySelectorAll('select[data-fls-select][data-fls-select-countries-aut
 	};
 
 	setupCountryAccessibility(select, eventOptions);
-	populateCountries(select);
+	// Server-rendered allowed countries remain authoritative. Populate only an empty preview list.
+	const hasCountryOptions = Array.from(select.options).some((option) => option.value !== '');
+	if (!hasCountryOptions && select.dataset.flsSelectCountriesSource !== 'server') {
+		populateCountries(select);
+	}
 	select.addEventListener('change', markUserInteraction, eventOptions);
 	select.form?.addEventListener('submit', markUserInteraction, eventOptions);
 	select.form?.addEventListener('reset', () => {
@@ -109,7 +113,7 @@ document.querySelectorAll('select[data-fls-select][data-fls-select-countries-aut
 		}
 	}, { ...eventOptions, capture: true });
 
-	if (!select.value && !select.disabled) {
+	if (select.hasAttribute('data-fls-select-country-detect') && !select.value && !select.disabled) {
 		void detectInitialCountry(select, () => hasUserInteracted);
 	}
 });

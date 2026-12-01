@@ -1,9 +1,8 @@
-import "../../forms/form/form.js";
+import { setFormBusy } from "../../forms/form/form.js";
 
 import "./accountform.scss";
 
 document.querySelectorAll("[data-fls-accountform]").forEach((form) => {
-	const submitButton = form.querySelector('button[type="submit"]');
 	const feedback = form.querySelector("[data-account-form-feedback]");
 	const eventController = new AbortController();
 	const eventOptions = { signal: eventController.signal };
@@ -18,7 +17,7 @@ document.querySelectorAll("[data-fls-accountform]").forEach((form) => {
 	form.addEventListener("input", () => setFeedback(), eventOptions);
 
 	form.addEventListener("submit", async (event) => {
-		if (event.defaultPrevented) {
+		if (event.defaultPrevented || form.dataset.accountFormMode === "native") {
 			return;
 		}
 
@@ -39,8 +38,7 @@ document.querySelectorAll("[data-fls-accountform]").forEach((form) => {
 
 		const requestController = new AbortController();
 		activeRequest = requestController;
-		submitButton.disabled = true;
-		form.setAttribute("aria-busy", "true");
+		setFormBusy(form, true);
 
 		try {
 			const response = await fetch(endpoint, {
@@ -74,8 +72,7 @@ document.querySelectorAll("[data-fls-accountform]").forEach((form) => {
 			}
 		} finally {
 			activeRequest = null;
-			submitButton.disabled = false;
-			form.removeAttribute("aria-busy");
+			setFormBusy(form, false);
 		}
 	}, eventOptions);
 

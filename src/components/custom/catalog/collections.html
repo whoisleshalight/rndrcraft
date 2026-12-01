@@ -15,13 +15,14 @@
 			<h1 data-fls-typography class="top-catalog__title _title">Colections</h1>
 		</div>
 		<div class="catalog__body">
-			<div data-fls-catalogloader class="catalog-loader">
-				<div class="catalog-loader__content">
+			<div data-list-root="catalog" data-fls-catalogloader class="catalog-loader">
+				<div class="catalog-loader__content" data-list-content>
 					<include src="@components/custom/collectionitems/collectionitems.html"></include>
 					<div data-fls-section-actions class="collections__actions actions">
-						<a data-fls-buttons class="btn-2l" href="#">Load more</a>
+						<button data-fls-buttons class="btn-2l" type="button" data-list-more>Load more</button>
 					</div>
 				</div>
+				<include src="@components/custom/uistates/listfeedback.html"></include>
 				<include src="@components/custom/catalogloader/catalogloader.html"></include>
 			</div>
 		</div>

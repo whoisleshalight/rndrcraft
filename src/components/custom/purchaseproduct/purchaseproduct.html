@@ -1,3 +1,10 @@
+<scope with='({
+	download: {
+		...download,
+		isDisabled: download.state !== "ready" && download.state !== "error",
+		hasFeedback: download.state !== "ready"
+	}
+})'>
 <article data-fls-purchaseproduct class="purchaseProduct purchaseProduct--[[variant]]">
 	<a class="purchaseProduct__imageLink" href="[[productHref]]" aria-label="View [[productTitle]]">
 		<img class="purchaseProduct__image" src="[[imageSrc]]" alt="[[imageAlt]]" width="120" height="94" loading="lazy">
@@ -10,9 +17,17 @@
 			<span>Purchased <time datetime="[[purchaseDate]]">[[purchaseDateLabel]]</time></span>
 		</p>
 	</div>
-	<button class="purchaseProduct__download" type="button" title="Download currently unavailable"
-		aria-label="Download [[productTitle]] — currently unavailable">
-		<span>Download</span>
+	<button class="purchaseProduct__download" type="button"
+		[[download.isDisabled?'disabled':'data-download-action']]
+		data-download-state="[[download.state]]" data-download-reason="[[download.reason]]"
+		aria-busy="[[download.state === 'loading']]" title="[[download.label]]"
+		aria-label="[[download.label]]: [[productTitle]]">
+		<span data-download-label>[[download.label]]</span>
 		<img class="purchaseProduct__downloadIcon" src="@img/dashboard/download-light.svg" alt="" width="18" height="18">
 	</button>
+	<p class="uiFeedback purchaseProduct__feedback" data-download-feedback
+		data-state="[[download.state === 'error' ? 'error' : 'info']]"
+		role="[[download.state === 'error' ? 'alert' : 'status']]"
+		[[download.hasFeedback?'data-download-visible':'hidden']]>[[download.reason]]</p>
 </article>
+</scope>

@@ -23,7 +23,10 @@ document.querySelectorAll("[data-fls-cartremoveconfirmation]").forEach((dialog) 
 		event.preventDefault();
 		const productName = product.querySelector(".cartProduct__title")?.textContent.trim() || "this product";
 		description.textContent = `Are you sure you want to remove ${productName} from your cart?`;
-		confirmation.open(trigger);
+		confirmation.open(trigger, {
+			action: "cart-remove",
+			cartItemKey: product.dataset.cartItemKey || null,
+		});
 	}, eventOptions);
 
 	if (import.meta.hot) {

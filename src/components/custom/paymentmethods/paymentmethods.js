@@ -39,7 +39,12 @@ document.querySelectorAll("[data-fls-paymentmethods]").forEach((component) => {
 			}
 
 			event.preventDefault();
-			confirmation.open(trigger);
+			confirmation.open(trigger, {
+				action: `payment-${action}`,
+				paymentMethodId: trigger.dataset.paymentMethodId
+					|| trigger.closest("[data-payment-method-id]")?.dataset.paymentMethodId
+					|| null,
+			});
 		}, eventOptions);
 	});
 

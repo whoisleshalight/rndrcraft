@@ -1,11 +1,79 @@
 import { gotoBlock, FLS } from '@js/common/functions.js';
 import { formValidate } from '../_functions.js';
+import { createConfirmationModal } from '../../custom/confirmationmodal/confirmationmodal.js';
 
 import './form.scss';
 
+const busyForms = new WeakMap();
+
+export function setFormBusy(form, isBusy) {
+    if (isBusy && !busyForms.has(form)) {
+        const controls = Array.from(form.querySelectorAll(
+            'button:not([type]), button[type="submit"], input[type="submit"], input[type="image"]',
+        )).map((control) => ({ control, wasDisabled: control.disabled }));
+        busyForms.set(form, {
+            controls,
+            previousBusy: form.getAttribute('aria-busy'),
+            wasSending: form.classList.contains('--sending'),
+        });
+        form.classList.add('--sending');
+        form.setAttribute('aria-busy', 'true');
+        controls.forEach(({ control }) => {
+            control.disabled = true;
+        });
+    } else if (!isBusy && busyForms.has(form)) {
+        const { controls, previousBusy, wasSending } = busyForms.get(form);
+        form.classList.toggle('--sending', wasSending);
+        if (previousBusy === null) {
+            form.removeAttribute('aria-busy');
+        } else {
+            form.setAttribute('aria-busy', previousBusy);
+        }
+        controls.forEach(({ control, wasDisabled }) => {
+            control.disabled = wasDisabled;
+        });
+        busyForms.delete(form);
+    }
+}
+
+export function setFormFeedback(form, message = '', state = 'error') {
+    let feedback = form.querySelector('[data-form-feedback], [data-billing-notices], [data-account-form-feedback], [data-login-feedback]');
+    if (!feedback) {
+        feedback = document.createElement('p');
+        feedback.dataset.formFeedback = '';
+        feedback.className = 'form__status';
+        const container = form.querySelector('.accountForm__body') || form;
+        container.append(feedback);
+    }
+    feedback.textContent = message;
+    feedback.dataset.state = state;
+    feedback.classList.toggle('form__status--error', state === 'error');
+    feedback.setAttribute('role', state === 'error' ? 'alert' : 'status');
+    feedback.hidden = !message;
+}
+
+export function showFormSuccess(form) {
+    const dialogId = form.dataset.formSuccessDialog?.replace(/^#/, '');
+    const dialog = dialogId ? document.getElementById(dialogId) : null;
+
+    if (dialog instanceof HTMLDialogElement) {
+        setFormFeedback(form);
+        const trigger = form.contains(document.activeElement)
+            ? document.activeElement
+            : form.querySelector('button[type="submit"], button:not([type]), input[type="submit"]');
+        return createConfirmationModal(dialog).open(trigger);
+    }
+
+    setFormFeedback(form, form.dataset.flsFormSuccessMessage || 'Your form has been submitted.', 'success');
+    return false;
+}
+
 function handleFormSent(form) {
     document.dispatchEvent(new CustomEvent('formSent', { detail: { form } }));
-    formValidate.formClean(form);
+    if (!form.hasAttribute('data-fls-form-keep-values')) {
+        formValidate.formClean(form);
+    }
+    showFormSuccess(form);
 
     if (window.flsPopup && form.dataset.flsFormPopup) {
         window.flsPopup.open(form.dataset.flsFormPopup);
@@ -33,37 +101,31 @@ async function handleFormSubmit(event, form) {
         return;
     }
 
-    if (form.hasAttribute('data-ui-preview-form')) {
+    if (form.hasAttribute('data-ui-preview-form') || form.dataset.flsForm === 'dev') {
         event.preventDefault();
+        setFormFeedback(form, 'This form is not connected yet. No data was sent.');
         return;
     }
 
-    if (form.dataset.flsForm !== 'ajax' && form.dataset.flsForm !== 'dev') {
+    if (form.dataset.flsForm !== 'ajax') {
         return;
     }
 
     event.preventDefault();
 
-    if (form.dataset.flsForm === 'dev') {
-        handleFormSent(form);
-        return;
-    }
-
-    const submitControls = Array.from(form.querySelectorAll(
-        'button:not([type]), button[type="submit"], input[type="submit"]',
-    )).map((control) => ({ control, wasDisabled: control.disabled }));
-
-    form.classList.add('--sending');
-    form.setAttribute('aria-busy', 'true');
     const formData = new FormData(form);
-    submitControls.forEach(({ control }) => {
-        control.disabled = true;
-    });
+    setFormFeedback(form);
+    setFormBusy(form, true);
 
     try {
+        if (!form.getAttribute('action') || form.getAttribute('action') === '#') {
+            throw new Error('A form endpoint has not been configured.');
+        }
         const response = await fetch(form.action, {
             method: form.method.toUpperCase(),
             body: formData,
+            credentials: 'same-origin',
+            headers: { Accept: 'application/json' },
         });
 
         if (!response.ok) {
@@ -72,19 +134,17 @@ async function handleFormSubmit(event, form) {
 
         const result = await response.json();
 
-        if (result && typeof result === 'object' && result.success === false) {
+        if (!result || typeof result !== 'object' || result.success !== true) {
             throw new Error('The server did not accept the form.');
         }
 
         handleFormSent(form);
     } catch (error) {
+        setFormFeedback(form, form.dataset.flsFormErrorMessage || 'We could not submit your form. Please try again.');
+        form.dispatchEvent(new CustomEvent('rndrcraft:form-error', { bubbles: true }));
         console.error('Form submission failed.', error);
     } finally {
-        form.classList.remove('--sending');
-        form.removeAttribute('aria-busy');
-        submitControls.forEach(({ control, wasDisabled }) => {
-            control.disabled = wasDisabled;
-        });
+        setFormBusy(form, false);
     }
 }
 
@@ -115,8 +175,18 @@ function shouldValidateField(field) {
 const formControllers = new Map();
 const documentController = new AbortController();
 
-function initializeForms() {
-    document.querySelectorAll('form[data-fls-form]').forEach((form) => {
+export function initializeForms(root = document) {
+    formControllers.forEach((controller, form) => {
+        if (!form.isConnected) {
+            controller.abort();
+            formControllers.delete(form);
+        }
+    });
+    const forms = Array.from(root.querySelectorAll('form[data-fls-form]'));
+    if (root instanceof HTMLFormElement && root.matches('[data-fls-form]')) {
+        forms.unshift(root);
+    }
+    forms.forEach((form) => {
         if (formControllers.has(form)) {
             return;
         }
@@ -216,7 +286,7 @@ document.addEventListener('selectCallback', ({ detail }) => {
 if (document.readyState === 'complete') {
     initializeForms();
 } else {
-    window.addEventListener('load', initializeForms, { once: true, signal: documentController.signal });
+    window.addEventListener('load', () => initializeForms(), { once: true, signal: documentController.signal });
 }
 
 if (import.meta.hot) {

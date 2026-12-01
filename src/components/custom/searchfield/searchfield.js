@@ -12,6 +12,8 @@ document.querySelectorAll("[data-fls-searchfield]").forEach((searchField) => {
 
 	clearButton.addEventListener("click", () => {
 		searchInput.value = "";
+		searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+		searchInput.dispatchEvent(new Event("change", { bubbles: true }));
 		searchInput.focus();
 	}, { signal: eventController.signal });
 

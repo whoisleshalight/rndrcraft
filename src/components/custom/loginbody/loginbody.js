@@ -173,7 +173,7 @@ document.querySelectorAll("[data-fls-loginbody]").forEach((loginSection) => {
 				if (!result || typeof result !== "object" || result.success !== true) {
 					throw new Error("The authentication API did not confirm success.");
 				}
-			} else if (!loginSection.hasAttribute("data-login-demo")) {
+			} else {
 				throw new Error("A password recovery endpoint has not been configured.");
 			}
 
@@ -216,7 +216,7 @@ document.querySelectorAll("[data-fls-loginbody]").forEach((loginSection) => {
 	window.addEventListener("load", () => {
 		loginSection.querySelectorAll("[data-login-recovery-form]").forEach((form) => {
 			form.addEventListener("submit", (event) => {
-				if (event.defaultPrevented) {
+				if (event.defaultPrevented || form.dataset.loginRecoveryMode === "native") {
 					return;
 				}
 
@@ -231,7 +231,7 @@ document.querySelectorAll("[data-fls-loginbody]").forEach((loginSection) => {
 	}, { once: true });
 
 	resendButton?.addEventListener("click", () => {
-		if (!requestForm || !requestedEmail) {
+		if (!requestForm || !requestedEmail || requestForm.dataset.loginRecoveryMode === "native") {
 			navigateToView("forgot-password");
 			return;
 		}

@@ -44,7 +44,8 @@
 			</div>
 
 			<!-- !! --sending -> _loader-box  -->
-			<form data-fls-form="ajax" data-fls-form-popup="popup" method="POST" action="php/sendmail"
+			<!-- WP: connect a real handler and remove data-ui-preview-form. -->
+			<form data-fls-form data-ui-preview-form data-form-success-dialog="#contact-success-dialog" method="POST" action="#"
 				class="contacts__form form-contacts _loader-box " data-fls-formloader>
 				<div class="form-contacts__title">Send us a message</div>
 				<div class="form-contacts__inner">
@@ -141,3 +142,9 @@
 		</div>
 	</div>
 </section>
+<include src="@components/custom/formsuccessmodal/formsuccessmodal.html"
+	locals='{"successModal": {
+		"id": "contact-success-dialog",
+		"title": "Message sent",
+		"description": "Thank you for reaching out. We will get back to you soon."
+	}}'></include>

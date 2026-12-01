@@ -45,6 +45,21 @@
 		gap: 7px;
 		font-weight: 600;
 
+		&[data-order-status="pending-payment"]::before,
+		&[data-order-status="on-hold"]::before {
+			background: #c48a13;
+		}
+		&[data-order-status="processing"]::before {
+			background: #548cb9;
+		}
+		&[data-order-status="failed"]::before {
+			background: #bd4c38;
+		}
+		&[data-order-status="cancelled"]::before,
+		&[data-order-status="refunded"]::before {
+			background: #85827b;
+		}
+
 		&::before {
 			content: "";
 			flex-shrink: 0;
