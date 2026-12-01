@@ -37,8 +37,9 @@
 	background: rgba(255, 255, 255, .78);
 
 	&__symbol {
-		display: grid;
-		place-items: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		flex: 0 0 64px;
 		width: 64px;
 		height: 64px;
@@ -46,11 +47,19 @@
 		border-radius: 20px;
 		background: #caf749;
 		font-size: 36px;
+		line-height: 1;
 	}
 
 	&__copy {
 		flex: 1 1 220px;
 		min-width: 0;
+	}
+
+	&__icon {
+		display: block;
+		width: 32px;
+		height: 32px;
+		transform: rotate(-45deg);
 	}
 
 	&__title {
@@ -73,6 +82,7 @@
 
 	&[data-state="loading"] &__symbol {
 		font-size: 0;
+
 		&::after {
 			content: '';
 			width: 24px;
@@ -82,6 +92,10 @@
 			border-radius: 50%;
 			animation: uiStateSpin .75s linear infinite;
 		}
+	}
+
+	&[data-state="loading"] &__icon {
+		display: none;
 	}
 }
 
@@ -107,6 +121,28 @@
 	}
 }
 
+@media (max-width: $mobile) {
+	.listState {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+		text-align: center;
+	}
+
+	.listState__symbol {
+		justify-self: center;
+	}
+
+	.listState__message {
+		max-width: none;
+	}
+
+	.listState__retry {
+		justify-content: center;
+		width: 100%;
+	}
+}
+
 [data-list-root] [data-list-content][hidden],
 [data-list-root] [data-list-summary][hidden],
 [data-list-root] [data-list-pagination][hidden],
@@ -123,7 +159,10 @@
 	opacity: .4;
 }
 
-.accountButton, .btn-2l, .btn-m, ._btn-buy {
+.accountButton,
+.btn-2l,
+.btn-m,
+._btn-buy {
 	position: relative;
 }
 
@@ -159,6 +198,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	[data-fls-form].--sending:not(._loader-box) button[type="submit"]::after,
 	.confirmationModal[aria-busy="true"] [data-confirmation-confirm]::after,
 	.purchaseProduct__download[data-download-state="loading"]::after,
