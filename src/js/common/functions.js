@@ -37,35 +37,48 @@ export function addLoadedAttr() {
 
 	const hasWebpreloader = document.querySelector('[data-fls-webpreloader]') !== null;
 	const minimumLoadingDuration = hasWebpreloader ? 1000 : 0;
-	const loadingStartedAt = performance.now();
 
-	htmlElement.classList.add('load');
+	function startLoading() {
+		const loadingStartedAt = performance.now();
 
-	function markPageLoaded() {
-		htmlElement.setAttribute('data-fls-loaded', '');
+		htmlElement.classList.add('load');
 
-		setTimeout(() => {
-			htmlElement.classList.remove('load');
-		}, 1000);
-	}
+		function markPageLoaded() {
+			htmlElement.setAttribute('data-fls-loaded', '');
 
-	function handlePageLoad() {
-		const elapsedLoadingTime = performance.now() - loadingStartedAt;
-		const remainingLoadingTime = Math.max(0, minimumLoadingDuration - elapsedLoadingTime);
-
-		if (remainingLoadingTime > 0) {
-			setTimeout(markPageLoaded, remainingLoadingTime);
-			return;
+			setTimeout(() => {
+				htmlElement.classList.remove('load');
+			}, 1000);
 		}
 
-		markPageLoaded();
+		function handlePageLoad() {
+			const elapsedLoadingTime = performance.now() - loadingStartedAt;
+			const remainingLoadingTime = Math.max(0, minimumLoadingDuration - elapsedLoadingTime);
+
+			if (remainingLoadingTime > 0) {
+				setTimeout(markPageLoaded, remainingLoadingTime);
+				return;
+			}
+
+			markPageLoaded();
+		}
+
+		if (document.readyState === 'complete') {
+			handlePageLoad();
+		} else {
+			window.addEventListener('load', handlePageLoad, { once: true });
+		}
 	}
 
-	if (document.readyState === 'complete') {
-		handlePageLoad();
-	} else {
-		window.addEventListener('load', handlePageLoad, { once: true });
+	if (hasWebpreloader) {
+		// Let the initial logo state render before enabling its CSS transitions.
+		requestAnimationFrame(() => {
+			requestAnimationFrame(startLoading);
+		});
+		return;
 	}
+
+	startLoading();
 }
 // Отримання хешу на адресі сайту
 export function getHash() {

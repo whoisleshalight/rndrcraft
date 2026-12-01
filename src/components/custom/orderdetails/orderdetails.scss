@@ -61,8 +61,14 @@
 	}
 
 	.commerceFlow__actions {
-		align-items: center;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: stretch;
 		margin-top: 24px;
+	}
+
+	.commerceFlow__actions .accountButton {
+		width: 100%;
 	}
 
 	.commerceFlow__actions .orderDetails__back {

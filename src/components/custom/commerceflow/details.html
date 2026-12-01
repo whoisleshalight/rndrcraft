@@ -44,8 +44,10 @@
 								<if condition="order.canPay">
 									<form data-fls-form data-ui-preview-form data-hosted-order-pay
 										data-order-number="[[order.number]]" action="#" method="post">
-										<button class="accountButton" type="submit">[[order.statusCode === 'failed' ? 'Try payment
-											again' : 'Pay for order']]</button>
+										<button class="accountButton" type="submit">
+											<if condition="order.statusCode === 'failed'">Try payment again</if>
+											<else>Pay for order</else>
+										</button>
 										<p class="uiFeedback commerceFlow__feedback" data-form-feedback role="alert" hidden></p>
 									</form>
 								</if>

@@ -109,6 +109,13 @@
 
 	&__item {}
 
+	.form__status {
+		margin-top: 8px;
+		color: $whiteColor;
+		font-size: 14px;
+		text-align: center;
+	}
+
 	.accountField__label {
 		font-weight: 600;
 

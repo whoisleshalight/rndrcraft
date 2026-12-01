@@ -390,7 +390,7 @@ emailconfirmed/error — тільки результат серверної пе
 
 Обов’язковість verification, guest checkout, auto-login та повторного листа налаштувати за обраною системою. Newsletter, згода з умовами й підтвердження account email — окремі операції. Newsletter у registration preview зараз required; це не правило, яке автоматично встановлює Woo.
 
-Після login перед оплатою або переходом у Downloads зберегти кошик і дозволений return URL. Logout зараз є кнопкою без серверної дії: підключити справжній захищений logout URL/handler, завершення сесії та оновлення header. Очищення localStorage не є logout.
+Після login перед оплатою або переходом у Downloads зберегти кошик і дозволений return URL. Посилання `[data-account-logout]` відкриває підтвердження виходу; після підтвердження preview переходить на `login.html`. Підставити в `href` справжній захищений logout URL або обробити `rndrcraft:confirm` з `detail.context.action === 'account-logout'` і викликати `event.preventDefault()`, щоб виконати серверний logout замість переходу. Підключити завершення сесії та оновлення header. Очищення localStorage не є logout.
 
 ## 10. Відновлення пароля й Account Settings
 

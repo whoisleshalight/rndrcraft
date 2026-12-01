@@ -1,16 +1,6 @@
 .orderssection {
-	&__main {
-		padding-top: 24px;
-	}
-
 	&__orders {
 		margin-top: 24px;
-	}
-}
-
-@media (max-width: $tablet) {
-	.orderssection__main {
-		padding-top: 0;
 	}
 }
 

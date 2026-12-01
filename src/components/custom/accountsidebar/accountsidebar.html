@@ -55,13 +55,24 @@
 					</a>
 				</li>
 				<li class="dashboard-nav__logout">
-					<button class="dashboard-nav__link" type="button" title="You are viewing a preview account">
+					<a class="dashboard-nav__link" href="login.html" data-account-logout
+						aria-haspopup="dialog" aria-controls="[[navigationId]]-logout-dialog">
 						<span class="dashboard-nav__icon" aria-hidden="true"><img src="@img/dashboard/logout.svg"
 								alt=""></span>
 						<span>Log out</span>
-					</button>
+					</a>
 				</li>
 			</ul>
 		</div>
 	</nav>
+	<dialog class="confirmationModal" id="[[navigationId]]-logout-dialog" data-account-logout-dialog
+		aria-labelledby="[[navigationId]]-logout-title" aria-describedby="[[navigationId]]-logout-description">
+		<include src="@components/custom/confirmationmodal/confirmationmodal.html"
+			locals='{"modal": {
+				"id": "[[navigationId]]-logout", "title": "Log out?",
+				"description": "Are you sure you want to log out of your account?",
+				"cancelLabel": "Cancel", "cancelIsPrimary": false,
+				"confirmLabel": "Log out"
+			}}'></include>
+	</dialog>
 </aside>
