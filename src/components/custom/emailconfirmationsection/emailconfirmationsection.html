@@ -1,0 +1,22 @@
+<!-- WP: render the appropriate result page after validating the email confirmation link on the server. -->
+<section data-fls-emailconfirmationsection data-fls-background class="emailConfirmation _background" aria-labelledby="email-confirmation-title">
+	<div class="emailConfirmation__container">
+		<div class="emailConfirmation__heading">
+			<h1 class="emailConfirmation__title" id="email-confirmation-title">Email confirmation</h1>
+			<p class="emailConfirmation__subtitle">Finish setting up your RNDRCRAFT account.</p>
+		</div>
+		<div class="emailConfirmation__result">
+			<div class="emailConfirmation__content">
+				<img class="emailConfirmation__icon" src="@img/email-confirmation/[[confirmation.icon]]" alt="" width="84" height="84">
+				<h2 class="emailConfirmation__resultTitle">[[confirmation.title]]</h2>
+				<p class="emailConfirmation__description">[[confirmation.description]]</p>
+				<div class="emailConfirmation__actions">
+					<a class="accountButton emailConfirmation__button" href="login.html">Log in</a>
+					<if condition="confirmation.showSupport">
+						<a class="accountButton accountButton--secondary emailConfirmation__button" href="contacts.html">Contact support</a>
+					</if>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

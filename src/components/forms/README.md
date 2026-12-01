@@ -72,6 +72,8 @@
 | Payment methods | Preview-маски, розкриття форми, діалоги карток |
 | Contacts | Наявна AJAX-відправка |
 | Subscribe, promo | Валідація та статичний preview |
-| Search, downloads, catalog filters | Власна логіка пошуку й фільтрації; без обов’язкових полів |
+| Search, downloads, catalog filters | UI полів і фільтрів без обов’язкових полів; реальні запити, фільтрацію даних і пагінацію підключає WP-розробник. `downloadssection.js` містить лише імпорт стилів |
 
 `data-ui-preview-form` перевіряє поля та запобігає відправці статичного макета. WP-розробник прибирає цей атрибут під час інтеграції. Нові API або backend-контракти цими компонентами не додаються.
+
+Повні сценарії та межі наявних обробників описані у [посібнику WordPress/WooCommerce](../../files/woocommerce-integration.md) та [аудиті скриптів](../../files/woocommerce-script-audit.md). Зокрема, `data-login-demo` імітує recovery success без операції на сервері, а generic AJAX-обробник потребує видимих серверних помилок і перевірки фактичного результату.

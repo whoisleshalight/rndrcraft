@@ -1,5 +1,7 @@
 # Billing Details — передача WordPress-розробнику
 
+Повний порядок інтеграції billing, payment methods, checkout, лоадерів і модалок: [посібник WordPress/WooCommerce](woocommerce-integration.md). Також дивіться [аудит скриптів](woocommerce-script-audit.md) і [чекліст приймання](woocommerce-acceptance-checklist.md). Цей файл — коротка довідка до billing-верстки.
+
 Це HTML/SCSS/JavaScript-інтерфейс. Дані користувача, платіжні токени, збереження, видалення, вибір основного методу та інтеграцію WooCommerce підключає WP-розробник.
 
 ## Сторінки для перевірки

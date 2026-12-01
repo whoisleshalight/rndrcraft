@@ -1,0 +1,133 @@
+@use "../accountbutton/accountbutton.scss";
+
+.emailConfirmation {
+	position: relative;
+	isolation: isolate;
+	padding-block: 184px 80px;
+	line-height: 1.25;
+
+	&._background::before {
+		height: 100%;
+		aspect-ratio: auto;
+	}
+
+	&__heading {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-bottom: 32px;
+		padding-bottom: 32px;
+		border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+	}
+
+	&__title {
+		font-size: 64px;
+		font-weight: 600;
+	}
+
+	&__subtitle {
+		font-size: 28px;
+	}
+
+	&__result {
+		display: flex;
+		justify-content: center;
+		padding-block: 100px;
+		text-align: center;
+	}
+
+	&__content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+		width: 640px;
+		max-width: 100%;
+	}
+
+	&__icon {
+		display: block;
+		flex-shrink: 0;
+	}
+
+	&__resultTitle {
+		font-size: 48px;
+		font-weight: 600;
+	}
+
+	&__description {
+		font-size: 24px;
+	}
+
+	&__actions {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		width: 100%;
+	}
+
+	&__button {
+		width: 100%;
+	}
+}
+
+@media (max-width: $pc) {
+	.emailConfirmation {
+		padding-top: 136px;
+	}
+}
+
+@media (max-width: $laptopXl) {
+	.emailConfirmation__title {
+		font-size: 56px;
+	}
+
+	.emailConfirmation__subtitle {
+		font-size: 24px;
+	}
+}
+
+@media (max-width: $tablet) {
+	.emailConfirmation {
+		padding-block: 104px 48px;
+	}
+
+	.emailConfirmation__container {
+		max-width: none;
+		padding-inline: 16px;
+	}
+
+	.emailConfirmation__title {
+		font-size: 48px;
+	}
+
+	.emailConfirmation__subtitle {
+		font-size: 18px;
+	}
+
+	.emailConfirmation__result {
+		padding-block: 72px;
+	}
+
+	.emailConfirmation__resultTitle {
+		font-size: 40px;
+	}
+
+	.emailConfirmation__description {
+		font-size: 20px;
+	}
+}
+
+@media (max-width: $mobileX) {
+	.emailConfirmation__title {
+		font-size: 36px;
+	}
+
+	.emailConfirmation__resultTitle {
+		font-size: 32px;
+	}
+
+	.emailConfirmation__description {
+		font-size: 18px;
+	}
+}
