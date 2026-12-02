@@ -129,6 +129,11 @@
 			background-color: $greenColor;
 			transform: scaleX(0);
 			transform-origin: left center;
+			transition: transform 0.4s ease;
+		}
+
+		&.swiper-pagination-bullet-complete::before {
+			transform: scaleX(1);
 		}
 
 		&.swiper-pagination-bullet-active {
@@ -136,8 +141,13 @@
 
 			&::before {
 				transform: scaleX(var(--collection-preview-progress, 0));
+				transition: none;
 			}
 		}
+	}
+
+	&--switching .swiper-pagination-bullet.swiper-pagination-bullet-active::before {
+		transition: transform 0.4s ease;
 	}
 
 	@media (min-width: toEm(767.98)) {
